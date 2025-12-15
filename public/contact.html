@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Dance Studio - Get in touch with us">
+  <title>Dance Studio - Contact</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header__container">
+      <a href="index.html" class="header__logo">
+        <span>💃</span> Dance Studio
+      </a>
+
+      <nav class="header__nav">
+        <ul class="header__menu">
+          <li class="header__menu-item">
+            <a href="index.html" class="header__menu-link">Home</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="classes.html" class="header__menu-link">Classes</a>
+            <ul class="header__submenu">
+              <li class="header__submenu-item">
+                <a href="classes.html?type=ballet" class="header__submenu-link">Ballet</a>
+              </li>
+              <li class="header__submenu-item">
+                <a href="classes.html?type=hip-hop" class="header__submenu-link">Hip Hop</a>
+              </li>
+              <li class="header__submenu-item">
+                <a href="classes.html?type=contemporary" class="header__submenu-link">Contemporary</a>
+              </li>
+              <li class="header__submenu-item">
+                <a href="classes.html?type=salsa" class="header__submenu-link">Salsa</a>
+              </li>
+            </ul>
+          </li>
+          <li class="header__menu-item">
+            <a href="calendar.html" class="header__menu-link">My Calendar</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="gallery.html" class="header__menu-link">Gallery</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="contact.html" class="header__menu-link header__menu-link--active">Contact</a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="header__mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        ☰
+      </button>
+    </div>
+
+    <div class="header__mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="calendar.html">My Calendar</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <nav class="breadcrumbs">
+    <div class="breadcrumbs__container">
+      <ul class="breadcrumbs__list">
+        <li class="breadcrumbs__item">
+          <a href="index.html" class="breadcrumbs__link">Home</a>
+        </li>
+        <li class="breadcrumbs__item">
+          <span class="breadcrumbs__link breadcrumbs__link--active">Contact</span>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="contact-page">
+    <div class="container">
+      <div class="contact-page__header">
+        <h1 class="contact-page__title">Contact Us</h1>
+        <p class="contact-page__subtitle">We'd love to hear from you. Get in touch with us today!</p>
+      </div>
+
+      <!-- Contact Info Cards -->
+      <div class="contact-info">
+        <div class="contact-info__card">
+          <div class="contact-info__icon">📍</div>
+          <h3 class="contact-info__title">Visit Us</h3>
+          <p class="contact-info__text">123 Dance Street<br>Middle of the nowhere MY 404</p>
+        </div>
+
+        <div class="contact-info__card">
+          <div class="contact-info__icon">📞</div>
+          <h3 class="contact-info__title">Call Us</h3>
+          <p class="contact-info__text">
+            <a href="tel:+998934447464">+998 (93) 444 74 64</a><br>
+            Mon-Fri: 9am - 8pm
+          </p>
+        </div>
+
+        <div class="contact-info__card">
+          <div class="contact-info__icon">✉️</div>
+          <h3 class="contact-info__title">Email Us</h3>
+          <p class="contact-info__text">
+            <a href="mailto:nurmuhammad_sobirov@student.itpu.uz">nurmuhammad_sobirov@student.itpu.uz</a><br>
+            We reply within 24 hours
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact Form and Map -->
+      <div class="contact-content">
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <h2 class="contact-form__title">Send us a Message</h2>
+          
+          <div id="formSuccess" class="contact-form__success" style="display: none;">
+            <span>✓</span>
+            <span>Thank you! Your message has been sent successfully.</span>
+          </div>
+
+          <form id="contactForm">
+            <div class="contact-form__group">
+              <label for="name" class="contact-form__label contact-form__label--required">Name</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                class="contact-form__input" 
+                placeholder="Your full name"
+                required
+              >
+              <span class="contact-form__error" id="nameError"></span>
+            </div>
+
+            <div class="contact-form__group">
+              <label for="email" class="contact-form__label contact-form__label--required">Email</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="contact-form__input" 
+                placeholder="your@email.com"
+                required
+              >
+              <span class="contact-form__error" id="emailError"></span>
+            </div>
+
+            <div class="contact-form__group">
+              <label for="phone" class="contact-form__label">Phone</label>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                class="contact-form__input" 
+                placeholder="+998 (93) 444 74 64"
+              >
+            </div>
+
+            <div class="contact-form__group">
+              <label for="subject" class="contact-form__label contact-form__label--required">Subject</label>
+              <select id="subject" name="subject" class="contact-form__select" required>
+                <option value="">Select a subject</option>
+                <option value="general">General Inquiry</option>
+                <option value="classes">Class Information</option>
+                <option value="enrollment">Enrollment</option>
+                <option value="private-lessons">Private Lessons</option>
+                <option value="events">Events & Performances</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="contact-form__error" id="subjectError"></span>
+            </div>
+
+            <div class="contact-form__group">
+              <label for="message" class="contact-form__label contact-form__label--required">Message</label>
+              <textarea 
+                id="message" 
+                name="message" 
+                class="contact-form__textarea" 
+                placeholder="Tell us how we can help you..."
+                required
+              ></textarea>
+              <span class="contact-form__error" id="messageError"></span>
+            </div>
+
+            <button type="submit" class="contact-form__button" id="submitBtn">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Map Section -->
+        <div class="map-section">
+          <h2 class="map-section__title">Find Us</h2>
+          <p class="map-section__description">
+            We're conveniently located in Middle of the nowhere MY 404. Come visit our beautiful studio and experience the energy of our dance community.
+          </p>
+
+          <div class="map-section__container">
+            <iframe 
+              class="map-section__iframe"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9476519598093!2d-73.99185492346336!3d40.74168113573524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1699999999999!5m2!1sen!2sus"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Dance Studio Location"
+            ></iframe>
+          </div>
+
+          <button class="map-section__directions">
+            <span>🗺️</span>
+            Get Directions
+          </button>
+        </div>
+      </div>
+
+      <!-- Opening Hours -->
+      <div class="opening-hours">
+        <h2 class="opening-hours__title">Opening Hours</h2>
+        <div class="opening-hours__grid">
+          <div class="opening-hours__item">
+            <span class="opening-hours__day">Monday</span>
+            <span class="opening-hours__time">9:00 AM - 9:00 PM</span>
+          </div>
+          <div class="opening-hours__item">
+            <span class="opening-hours__day">Tuesday</span>
+            <span class="opening-hours__time">9:00 AM - 9:00 PM</span>
+          </div>
+          <div class="opening-hours__item">
+            <span class="opening-hours__day">Wednesday</span>
+            <span class="opening-hours__time">9:00 AM - 9:00 PM</span>
+          </div>
+          <div class="opening-hours__item">
+            <span class="opening-hours__day">Thursday</span>
+            <span class="opening-hours__time">9:00 AM - 9:00 PM</span>
+          </div>
+          <div class="opening-hours__item">
+            <span class="opening-hours__day">Friday</span>
+            <span class="opening-hours__time">9:00 AM - 8:00 PM</span>
+          </div>
+          <div class="opening-hours__item">
+            <span class="opening-hours__day">Saturday</span>
+            <span class="opening-hours__time">10:00 AM - 6:00 PM</span>
+          </div>
+          <div class="opening-hours__item">
+            <span class="opening-hours__day">Sunday</span>
+            <span class="opening-hours__time">10:00 AM - 4:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq">
+        <h2 class="faq__title">Frequently Asked Questions</h2>
+        <div class="faq__list">
+          <div class="faq__item">
+            <button class="faq__question">
+              <span>Do I need prior dance experience?</span>
+              <span class="faq__icon">▼</span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-content">
+                Not at all! We offer classes for all skill levels, from complete beginners to advanced dancers. Our instructors are skilled at working with students at any stage of their dance journey.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button class="faq__question">
+              <span>What should I wear to class?</span>
+              <span class="faq__icon">▼</span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-content">
+                Comfortable athletic wear is perfect for most classes. Specific dance styles may require particular attire - we'll provide detailed information when you enroll. Dance shoes can be purchased at our studio or local dance shops.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button class="faq__question">
+              <span>Can I try a class before enrolling?</span>
+              <span class="faq__icon">▼</span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-content">
+                Yes! We offer a free trial class for new students. This is a great way to experience our teaching style and see if the class is right for you. Contact us to schedule your trial.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button class="faq__question">
+              <span>How do I enroll in a class?</span>
+              <span class="faq__icon">▼</span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-content">
+                You can enroll online through our Classes page, call us at +998 (93) 444 74 64, or visit us in person. We recommend enrolling early as popular classes fill up quickly!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__content">
+        <div class="footer__section">
+          <h3 class="footer__section-title">Dance Studio</h3>
+          <p class="footer__section-text">Your premier destination for dance education. We offer classes for all ages and skill levels in a supportive and inspiring environment.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Facebook">f</a>
+            <a href="#" class="footer__social-link" aria-label="Instagram">📷</a>
+            <a href="#" class="footer__social-link" aria-label="Twitter">🐦</a>
+            <a href="#" class="footer__social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <div class="footer__section">
+          <h3 class="footer__section-title">Quick Links</h3>
+          <div class="footer__links">
+            <a href="index.html" class="footer__link">Home</a>
+            <a href="classes.html" class="footer__link">Classes</a>
+            <a href="calendar.html" class="footer__link">My Calendar</a>
+            <a href="gallery.html" class="footer__link">Gallery</a>
+            <a href="contact.html" class="footer__link">Contact</a>
+          </div>
+        </div>
+
+        <div class="footer__section">
+          <h3 class="footer__section-title">Class Types</h3>
+          <div class="footer__links">
+            <a href="classes.html?type=ballet" class="footer__link">Ballet</a>
+            <a href="classes.html?type=hip-hop" class="footer__link">Hip Hop</a>
+            <a href="classes.html?type=contemporary" class="footer__link">Contemporary</a>
+            <a href="classes.html?type=salsa" class="footer__link">Salsa</a>
+            <a href="classes.html?type=jazz" class="footer__link">Jazz</a>
+          </div>
+        </div>
+
+        <div class="footer__section">
+          <h3 class="footer__section-title">Contact Info</h3>
+          <p class="footer__section-text">123 Dance Street<br>Middle of the nowhere MY 404</p>
+          <p class="footer__section-text">Phone: +998 (93) 444 74 64<br>Email: nurmuhammad_sobirov@student.itpu.uz</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2024 Dance Studio. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="../source/js/main.js"></script>
+  <script type="module">
+    // FAQ Accordion
+    document.querySelectorAll('.faq__question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const answer = item.querySelector('.faq__answer');
+        const isActive = button.classList.contains('faq__question--active');
+        
+        // Close all
+        document.querySelectorAll('.faq__question').forEach(btn => {
+          btn.classList.remove('faq__question--active');
+          btn.parentElement.querySelector('.faq__answer').classList.remove('faq__answer--active');
+        });
+        
+        // Open clicked if it wasn't active
+        if (!isActive) {
+          button.classList.add('faq__question--active');
+          answer.classList.add('faq__answer--active');
+        }
+      });
+    });
+
+    // Contact Form
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      
+      // Simulate form submission
+      setTimeout(() => {
+        document.getElementById('formSuccess').style.display = 'flex';
+        document.getElementById('contactForm').reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+        
+        setTimeout(() => {
+          document.getElementById('formSuccess').style.display = 'none';
+        }, 5000);
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

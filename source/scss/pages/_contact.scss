@@ -1,0 +1,384 @@
+// Contact Page Styles
+.contact-page {
+  padding: $spacing-xl 0 $spacing-xxxl;
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-xxl;
+  }
+
+  &__title {
+    font-size: $font-size-h1;
+    color: $dark-color;
+    margin-bottom: $spacing-md;
+
+    @include respond-to(xs) {
+      font-size: $font-size-h2;
+    }
+  }
+
+  &__subtitle {
+    font-size: $font-size-large;
+    color: $text-light;
+  }
+}
+
+// Contact Info Section
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xxxl;
+
+  @include respond-to(md) {
+    grid-template-columns: 1fr;
+  }
+
+  &__card {
+    @include card;
+    text-align: center;
+    transition: all $transition-base;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: $shadow-xl;
+    }
+  }
+
+  &__icon {
+    width: 60px;
+    height: 60px;
+    @include flex-center;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    color: $white-color;
+    border-radius: $border-radius-full;
+    margin: 0 auto $spacing-md;
+    font-size: 28px;
+  }
+
+  &__title {
+    font-size: $font-size-h5;
+    font-weight: $font-weight-semibold;
+    color: $dark-color;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__text {
+    font-size: $font-size-base;
+    color: $text-color;
+    margin-bottom: $spacing-xs;
+
+    a {
+      color: $primary-color;
+      text-decoration: none;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: darken($primary-color, 10%);
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Contact Content
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-xxl;
+  margin-bottom: $spacing-xxxl;
+
+  @include respond-to(md) {
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+  }
+}
+
+// Contact Form
+.contact-form {
+  @include card;
+
+  &__title {
+    font-size: $font-size-h3;
+    color: $dark-color;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__group {
+    margin-bottom: $spacing-md;
+  }
+
+  &__label {
+    display: block;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    color: $dark-color;
+    margin-bottom: $spacing-xs;
+
+    &--required::after {
+      content: '*';
+      color: $error-color;
+      margin-left: 4px;
+    }
+  }
+
+  &__input,
+  &__textarea,
+  &__select {
+    width: 100%;
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid $border-color;
+    border-radius: $border-radius-md;
+    font-size: $font-size-base;
+    font-family: $font-primary;
+    transition: all $transition-fast;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+
+    &::placeholder {
+      color: $text-light;
+    }
+
+    &--error {
+      border-color: $error-color;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba($error-color, 0.1);
+      }
+    }
+  }
+
+  &__textarea {
+    min-height: 150px;
+    resize: vertical;
+  }
+
+  &__error {
+    display: block;
+    margin-top: $spacing-xs;
+    font-size: $font-size-small;
+    color: $error-color;
+  }
+
+  &__button {
+    @include button-base;
+    @include button-variant($primary-color);
+    width: 100%;
+    padding: $spacing-md;
+    font-size: $font-size-large;
+    margin-top: $spacing-md;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__success {
+    padding: $spacing-md;
+    background-color: lighten($success-color, 45%);
+    color: $success-color;
+    border-radius: $border-radius-md;
+    border-left: 4px solid $success-color;
+    margin-bottom: $spacing-md;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    svg,
+    i {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+  }
+}
+
+// Map Section
+.map-section {
+  &__title {
+    font-size: $font-size-h3;
+    color: $dark-color;
+    margin-bottom: $spacing-md;
+  }
+
+  &__description {
+    font-size: $font-size-base;
+    color: $text-color;
+    line-height: $line-height-base;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__container {
+    width: 100%;
+    height: 400px;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    box-shadow: $shadow-lg;
+
+    @include respond-to(xs) {
+      height: 300px;
+    }
+  }
+
+  &__iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  &__directions {
+    @include button-base;
+    @include button-variant($white-color, $primary-color);
+    border: 2px solid $primary-color;
+    width: 100%;
+    margin-top: $spacing-md;
+    font-size: $font-size-base;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+
+    svg,
+    i {
+      font-size: 20px;
+    }
+  }
+}
+
+// Opening Hours
+.opening-hours {
+  @include card;
+  margin-bottom: $spacing-xxxl;
+
+  &__title {
+    font-size: $font-size-h3;
+    color: $dark-color;
+    margin-bottom: $spacing-lg;
+    text-align: center;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-md;
+
+    @include respond-to(xs) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    @include flex-between;
+    padding: $spacing-md;
+    background-color: $light-color;
+    border-radius: $border-radius-md;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: darken($light-color, 3%);
+      transform: translateX(5px);
+    }
+
+    &--today {
+      background: linear-gradient(135deg, $primary-color, $secondary-color);
+      color: $white-color;
+
+      .opening-hours__day,
+      .opening-hours__time {
+        color: $white-color;
+      }
+    }
+  }
+
+  &__day {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $dark-color;
+  }
+
+  &__time {
+    font-size: $font-size-base;
+    color: $text-color;
+  }
+}
+
+// FAQ Section
+.faq {
+  &__title {
+    font-size: $font-size-h2;
+    color: $dark-color;
+    text-align: center;
+    margin-bottom: $spacing-xxl;
+  }
+
+  &__list {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  &__item {
+    background-color: $white-color;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-md;
+    margin-bottom: $spacing-md;
+    overflow: hidden;
+    transition: box-shadow $transition-base;
+
+    &:hover {
+      box-shadow: $shadow-lg;
+    }
+  }
+
+  &__question {
+    width: 100%;
+    @include flex-between;
+    padding: $spacing-lg;
+    background: none;
+    border: none;
+    font-size: $font-size-large;
+    font-weight: $font-weight-semibold;
+    color: $dark-color;
+    text-align: left;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover {
+      color: $primary-color;
+    }
+
+    &--active {
+      color: $primary-color;
+    }
+  }
+
+  &__icon {
+    font-size: 20px;
+    transition: transform $transition-base;
+    flex-shrink: 0;
+
+    .faq__question--active & {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height $transition-base;
+
+    &--active {
+      max-height: 500px;
+    }
+  }
+
+  &__answer-content {
+    padding: 0 $spacing-lg $spacing-lg;
+    font-size: $font-size-base;
+    color: $text-color;
+    line-height: $line-height-base;
+  }
+}
