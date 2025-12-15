@@ -4,6 +4,7 @@
   "description": "Dance Studio Web Application - Course Final Project",
   "main": "index.js",
   "scripts": {
+    "build": "npm run compile",
     "compile": "sass source/scss/main.scss public/css/style.css --style=compressed",
     "compile:watch": "sass --watch source/scss/main.scss public/css/style.css --style=compressed",
     "lint:js": "eslint source/js/**/*.js",
