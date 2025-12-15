@@ -83,6 +83,4 @@ Note: Internet Explorer is not supported.
 License
 ISC
 
-Author
-[Your Name]
-
+Sobirov Nurmuhammad
