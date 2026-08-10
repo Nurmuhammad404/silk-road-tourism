@@ -42,7 +42,7 @@ class Calendar {
     this.classSchedule = {};
     
     const today = new Date();
-    this.enrolledClasses.forEach((classData, index) => {
+    this.enrolledClasses.forEach((classData) => {
       // Parse schedule (e.g., "Monday & Wednesday")
       const days = this.parseDays(classData.schedule);
       

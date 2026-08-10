@@ -1,5 +1,5 @@
 // Filter and Sort Module for Classes Page
-import { getClasses, getInstructors } from './api.js';
+import { getClasses } from './api.js';
 import { createClassCard } from './main.js';
 import { initPagination } from './pagination.js';
 
@@ -23,7 +23,7 @@ const initFilters = async () => {
     allClasses = await getClasses();
     
     // Populate instructor filter
-    await populateInstructorFilter();
+    populateInstructorFilter();
 
     // Set up event listeners
     setupFilterListeners();
@@ -37,23 +37,18 @@ const initFilters = async () => {
 };
 
 // Populate instructor filter dropdown
-const populateInstructorFilter = async () => {
+const populateInstructorFilter = () => {
   const instructorSelect = document.getElementById('filterInstructor');
   if (!instructorSelect) return;
 
-  try {
-    const instructors = await getInstructors();
-    const uniqueInstructors = [...new Set(allClasses.map(c => c.instructor))];
-    
-    uniqueInstructors.forEach(instructor => {
-      const option = document.createElement('option');
-      option.value = instructor;
-      option.textContent = instructor;
-      instructorSelect.appendChild(option);
-    });
-  } catch (error) {
-    console.error('Error populating instructor filter:', error);
-  }
+  const uniqueInstructors = [...new Set(allClasses.map(c => c.instructor))];
+
+  uniqueInstructors.forEach(instructor => {
+    const option = document.createElement('option');
+    option.value = instructor;
+    option.textContent = instructor;
+    instructorSelect.appendChild(option);
+  });
 };
 
 // Setup filter event listeners
@@ -141,26 +136,27 @@ const applyFilters = () => {
 // Sort classes
 const sortClasses = () => {
   switch (currentSort) {
-    case 'name':
-      filteredClasses.sort((a, b) => a.name.localeCompare(b.name));
-      break;
-    case 'date':
-      // Sort by schedule (simplified - you might want to parse actual dates)
-      filteredClasses.sort((a, b) => a.schedule.localeCompare(b.schedule));
-      break;
-    case 'spots':
-      filteredClasses.sort((a, b) => {
-        const spotsA = a.totalSpots - a.enrolledStudents;
-        const spotsB = b.totalSpots - b.enrolledStudents;
-        return spotsB - spotsA; // More spots first
-      });
-      break;
-    case 'level':
-      const levelOrder = { beginner: 1, intermediate: 2, advanced: 3 };
-      filteredClasses.sort((a, b) => levelOrder[a.level] - levelOrder[b.level]);
-      break;
-    default:
-      break;
+  case 'name':
+    filteredClasses.sort((a, b) => a.name.localeCompare(b.name));
+    break;
+  case 'date':
+    // Sort by schedule (simplified - you might want to parse actual dates)
+    filteredClasses.sort((a, b) => a.schedule.localeCompare(b.schedule));
+    break;
+  case 'spots':
+    filteredClasses.sort((a, b) => {
+      const spotsA = a.totalSpots - a.enrolledStudents;
+      const spotsB = b.totalSpots - b.enrolledStudents;
+      return spotsB - spotsA; // More spots first
+    });
+    break;
+  case 'level': {
+    const levelOrder = { beginner: 1, intermediate: 2, advanced: 3 };
+    filteredClasses.sort((a, b) => levelOrder[a.level] - levelOrder[b.level]);
+    break;
+  }
+  default:
+    break;
   }
 };
 

@@ -36,6 +36,7 @@
 
   &__card {
     @include card;
+
     text-align: center;
     transition: all $transition-base;
 
@@ -48,7 +49,9 @@
   &__icon {
     width: 60px;
     height: 60px;
+
     @include flex-center;
+
     background: linear-gradient(135deg, $primary-color, $secondary-color);
     color: $white-color;
     border-radius: $border-radius-full;
@@ -122,6 +125,11 @@
     }
   }
 
+  &__textarea {
+    min-height: 150px;
+    resize: vertical;
+  }
+
   &__input,
   &__textarea,
   &__select {
@@ -152,11 +160,6 @@
     }
   }
 
-  &__textarea {
-    min-height: 150px;
-    resize: vertical;
-  }
-
   &__error {
     display: block;
     margin-top: $spacing-xs;
@@ -167,6 +170,7 @@
   &__button {
     @include button-base;
     @include button-variant($primary-color);
+
     width: 100%;
     padding: $spacing-md;
     font-size: $font-size-large;
@@ -233,6 +237,7 @@
   &__directions {
     @include button-base;
     @include button-variant($white-color, $primary-color);
+
     border: 2px solid $primary-color;
     width: 100%;
     margin-top: $spacing-md;
@@ -252,6 +257,7 @@
 // Opening Hours
 .opening-hours {
   @include card;
+
   margin-bottom: $spacing-xxxl;
 
   &__title {
@@ -271,8 +277,20 @@
     }
   }
 
+  &__day {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $dark-color;
+  }
+
+  &__time {
+    font-size: $font-size-base;
+    color: $text-color;
+  }
+
   &__item {
     @include flex-between;
+
     padding: $spacing-md;
     background-color: $light-color;
     border-radius: $border-radius-md;
@@ -292,17 +310,6 @@
         color: $white-color;
       }
     }
-  }
-
-  &__day {
-    font-size: $font-size-base;
-    font-weight: $font-weight-semibold;
-    color: $dark-color;
-  }
-
-  &__time {
-    font-size: $font-size-base;
-    color: $text-color;
   }
 }
 
@@ -335,7 +342,9 @@
 
   &__question {
     width: 100%;
+
     @include flex-between;
+
     padding: $spacing-lg;
     background: none;
     border: none;

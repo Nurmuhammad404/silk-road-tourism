@@ -4,18 +4,17 @@ $secondary-color: #9c27b0;
 $accent-color: #ff4081;
 $dark-color: #212121;
 $light-color: #f5f5f5;
-$white-color: #ffffff;
-$text-color: #333333;
-$text-light: #666666;
+$white-color: #fff;
+$text-color: #333;
+$text-light: #666;
 $border-color: #e0e0e0;
 $success-color: #4caf50;
 $warning-color: #ff9800;
 $error-color: #f44336;
 
 // Typography
-$font-primary: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-primary: 'Poppins', -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
 $font-secondary: 'Roboto', sans-serif;
-
 $font-size-base: 16px;
 $font-size-small: 14px;
 $font-size-large: 18px;
@@ -25,13 +24,11 @@ $font-size-h3: 28px;
 $font-size-h4: 24px;
 $font-size-h5: 20px;
 $font-size-h6: 18px;
-
 $font-weight-light: 300;
 $font-weight-regular: 400;
 $font-weight-medium: 500;
 $font-weight-semibold: 600;
 $font-weight-bold: 700;
-
 $line-height-base: 1.6;
 $line-height-heading: 1.2;
 
@@ -66,10 +63,10 @@ $border-radius-xl: 16px;
 $border-radius-full: 50%;
 
 // Shadows
-$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-$shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
-$shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.2);
+$shadow-sm: 0 2px 4px rgb(0 0 0 / 10%);
+$shadow-md: 0 4px 6px rgb(0 0 0 / 10%);
+$shadow-lg: 0 10px 20px rgb(0 0 0 / 15%);
+$shadow-xl: 0 20px 40px rgb(0 0 0 / 20%);
 
 // Transitions
 $transition-fast: 0.2s ease;

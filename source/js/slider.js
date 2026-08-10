@@ -154,7 +154,7 @@ class Slider {
 
 // Initialize slider when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
-  const heroSlider = new Slider('heroSlider');
+  window.heroSliderInstance = new Slider('heroSlider');
 });
 
 export default Slider;

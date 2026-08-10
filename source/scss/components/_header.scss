@@ -13,6 +13,7 @@
   &__container {
     @include container;
     @include flex-between;
+
     height: 100%;
   }
 
@@ -184,6 +185,7 @@
 
   &__list {
     @include flex-center;
+
     justify-content: flex-start;
     gap: $spacing-sm;
   }

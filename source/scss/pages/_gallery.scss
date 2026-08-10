@@ -26,6 +26,7 @@
 // Gallery Filters
 .gallery-filters {
   @include flex-center;
+
   gap: $spacing-sm;
   flex-wrap: wrap;
   margin-bottom: $spacing-xl;
@@ -55,24 +56,30 @@
 }
 
 // Gallery Grid
+// Tiles are a fixed 300x300px regardless of the source image's own dimensions
+// (enforced below via width/height + object-fit: cover on .gallery__image).
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: $spacing-md;
   margin-bottom: $spacing-xl;
-
-  @include respond-to(xs) {
-    grid-template-columns: 1fr;
-  }
 
   &__item {
     position: relative;
     overflow: hidden;
     border-radius: $border-radius-lg;
     cursor: pointer;
-    aspect-ratio: 1;
+    width: 300px;
+    height: 300px;
+    flex: 0 0 auto;
     box-shadow: $shadow-md;
     transition: all $transition-base;
+
+    @include respond-to(xs) {
+      width: 100%;
+      max-width: 300px;
+    }
 
     &:hover {
       transform: translateY(-5px);
@@ -98,6 +105,7 @@
   &__overlay {
     @include overlay(rgba($dark-color, 0.7));
     @include flex-center;
+
     flex-direction: column;
     opacity: 0;
     transition: opacity $transition-base;
@@ -125,7 +133,9 @@
     right: $spacing-md;
     width: 40px;
     height: 40px;
+
     @include flex-center;
+
     background-color: $primary-color;
     color: $white-color;
     border-radius: $border-radius-full;
@@ -150,7 +160,9 @@
   height: 100%;
   background-color: rgba($dark-color, 0.95);
   z-index: $z-index-modal;
+
   @include flex-center;
+
   opacity: 0;
   visibility: hidden;
   transition: all $transition-base;
@@ -166,7 +178,9 @@
     right: $spacing-lg;
     width: 50px;
     height: 50px;
+
     @include flex-center;
+
     background-color: rgba($white-color, 0.2);
     color: $white-color;
     border: none;
@@ -186,6 +200,7 @@
     position: relative;
     max-width: 90vw;
     max-height: 90vh;
+
     @include flex-center;
   }
 
@@ -203,7 +218,9 @@
     transform: translateY(-50%);
     width: 50px;
     height: 50px;
+
     @include flex-center;
+
     background-color: rgba($white-color, 0.2);
     color: $white-color;
     border: none;
@@ -275,6 +292,7 @@
 // Loading State
 .gallery--loading {
   @include flex-center;
+
   min-height: 400px;
   grid-column: 1 / -1;
 }
@@ -282,6 +300,7 @@
 // Empty State
 .gallery--empty {
   @include flex-center;
+
   flex-direction: column;
   min-height: 400px;
   grid-column: 1 / -1;

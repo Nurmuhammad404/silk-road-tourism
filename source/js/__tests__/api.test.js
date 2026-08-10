@@ -1,11 +1,12 @@
 // API Module Unit Tests
-import { 
-  getClasses, 
-  getClassById, 
-  enrollInClass, 
+import {
+  getClasses,
+  getClassById,
+  enrollInClass,
   unenrollFromClass,
   getEnrollments,
-  isEnrolled 
+  isEnrolled,
+  __resetCache
 } from '../api.js';
 
 // Mock localStorage
@@ -30,6 +31,7 @@ global.localStorage = localStorageMock;
 describe('API Module', () => {
   beforeEach(() => {
     localStorage.clear();
+    __resetCache();
   });
 
   describe('getClasses', () => {

@@ -238,6 +238,7 @@
 
   &__social {
     @include flex-center;
+
     gap: $spacing-sm;
     margin-top: $spacing-md;
   }
@@ -245,7 +246,9 @@
   &__social-link {
     width: 35px;
     height: 35px;
+
     @include flex-center;
+
     background-color: $light-color;
     border-radius: $border-radius-full;
     color: $text-color;
@@ -281,6 +284,7 @@
 
   &__buttons {
     @include flex-center;
+
     gap: $spacing-md;
 
     @include respond-to(xs) {
@@ -290,6 +294,7 @@
 
   &__button {
     @include button-base;
+
     padding: $spacing-md $spacing-xxl;
     font-size: $font-size-large;
 

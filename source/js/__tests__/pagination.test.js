@@ -94,7 +94,7 @@ describe('Pagination Module', () => {
       initPagination(mockData);
       
       window.goToPage(2);
-      let pageInfo = getCurrentPageInfo();
+      const pageInfo = getCurrentPageInfo();
       expect(pageInfo.currentPage).toBe(2);
     });
   });

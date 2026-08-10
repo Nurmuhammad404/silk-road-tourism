@@ -1,17 +1,12 @@
 // API Module - Data Management
-import { db } from './firebase-config.js';
-import { 
-  collection, 
-  getDocs, 
-  doc, 
-  getDoc, 
-  addDoc, 
-  updateDoc, 
-  deleteDoc,
-  query,
-  where,
-  orderBy
-} from 'firebase/firestore';
+// Data is loaded via fetch() calls to local JSON "endpoints" (public/data/*.json),
+// with a bundled fallback so the app keeps working offline or if a request fails.
+
+const DATA_ENDPOINTS = {
+  classes: 'data/classes.json',
+  instructors: 'data/instructors.json',
+  gallery: 'data/gallery.json'
+};
 
 // Error Handler
 const handleError = (error, context) => {
@@ -19,8 +14,8 @@ const handleError = (error, context) => {
   throw new Error(`Failed to ${context}: ${error.message}`);
 };
 
-// Mock Data (fallback if Firebase is not configured)
-const mockClasses = [
+// Fallback data (used if the fetch request fails, e.g. offline or opened via file://)
+const fallbackClasses = [
   {
     id: '1',
     name: 'Ballet Fundamentals',
@@ -113,7 +108,7 @@ const mockClasses = [
   }
 ];
 
-const mockInstructors = [
+const fallbackInstructors = [
   {
     id: '1',
     name: 'Sarah Johnson',
@@ -144,85 +139,95 @@ const mockInstructors = [
   }
 ];
 
-const mockGallery = [
+const fallbackGallery = [
   {
     id: '1',
     title: 'Ballet Performance',
     category: 'performances',
-    image: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=300&h=300&fit=crop'
+    image: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=600&h=800&fit=crop'
   },
   {
     id: '2',
     title: 'Hip Hop Class',
     category: 'classes',
-    image: 'https://images.unsplash.com/photo-1547153760-18fc9498041d?w=300&h=300&fit=crop'
+    image: 'https://images.unsplash.com/photo-1547153760-18fc9498041d?w=900&h=500&fit=crop'
   },
   {
     id: '3',
     title: 'Contemporary Solo',
     category: 'performances',
-    image: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=300&h=300&fit=crop'
+    image: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=700&h=700&fit=crop'
   },
   {
     id: '4',
     title: 'Studio Interior',
     category: 'studio',
-    image: 'https://images.unsplash.com/photo-1545224144-b38cd309ef69?w=300&h=300&fit=crop'
+    image: 'https://images.unsplash.com/photo-1545224144-b38cd309ef69?w=1200&h=650&fit=crop'
   },
   {
     id: '5',
     title: 'Group Class',
     category: 'classes',
-    image: 'https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=300&h=300&fit=crop'
+    image: 'https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=500&h=900&fit=crop'
   },
   {
     id: '6',
     title: 'Annual Recital',
     category: 'events',
-    image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300&h=300&fit=crop'
+    image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&h=550&fit=crop'
   }
 ];
 
-// Check if Firebase is configured
-const isFirebaseConfigured = () => {
-  return db !== undefined && db !== null;
+// Fetch a JSON "endpoint", falling back to bundled data if the request fails
+// (e.g. the page was opened via file:// or the network is unavailable)
+const fetchJSON = async (path, fallback) => {
+  try {
+    const response = await fetch(path);
+    if (!response.ok) {
+      throw new Error(`Request to ${path} failed with status ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.warn(`Falling back to bundled data for ${path}:`, error.message);
+    // Deep-clone so the shared fallback constants are never mutated by callers
+    // (e.g. enrollInClass updating enrolledStudents on the cached copy).
+    return JSON.parse(JSON.stringify(fallback));
+  }
+};
+
+// In-memory caches so enrollment counts stay consistent across calls
+let classesCache = null;
+let instructorsCache = null;
+let galleryCache = null;
+
+// Test-only helper to reset caches between test cases
+export const __resetCache = () => {
+  classesCache = null;
+  instructorsCache = null;
+  galleryCache = null;
+};
+
+const loadClasses = async () => {
+  if (!classesCache) {
+    classesCache = await fetchJSON(DATA_ENDPOINTS.classes, fallbackClasses);
+  }
+  return classesCache;
 };
 
 // Classes API
 export const getClasses = async () => {
-  try {
-    if (!isFirebaseConfigured()) {
-      console.warn('Firebase not configured, using mock data');
-      return mockClasses;
-    }
-
-    const classesRef = collection(db, 'classes');
-    const snapshot = await getDocs(classesRef);
-    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-  } catch (error) {
-    console.warn('Error fetching from Firebase, using mock data:', error);
-    return mockClasses;
-  }
+  return loadClasses();
 };
 
 export const getClassById = async (id) => {
-  try {
-    if (!isFirebaseConfigured()) {
-      return mockClasses.find(c => c.id === id);
-    }
-
-    const classRef = doc(db, 'classes', id);
-    const snapshot = await getDoc(classRef);
-    return snapshot.exists() ? { id: snapshot.id, ...snapshot.data() } : null;
-  } catch (error) {
-    return mockClasses.find(c => c.id === id);
-  }
+  const classes = await loadClasses();
+  return classes.find((c) => c.id === id) ?? null;
 };
 
 export const enrollInClass = async (classId, userId = 'user1') => {
   try {
     const classData = await getClassById(classId);
-    
+
     if (!classData) {
       throw new Error('Class not found');
     }
@@ -233,7 +238,7 @@ export const enrollInClass = async (classId, userId = 'user1') => {
 
     // Check if already enrolled
     const enrollments = getEnrollments();
-    if (enrollments.some(e => e.classId === classId)) {
+    if (enrollments.some((e) => e.classId === classId)) {
       throw new Error('Already enrolled in this class');
     }
 
@@ -248,11 +253,8 @@ export const enrollInClass = async (classId, userId = 'user1') => {
     enrollments.push(enrollment);
     localStorage.setItem('enrollments', JSON.stringify(enrollments));
 
-    // Update class enrolled count (in memory for mock data)
-    const classIndex = mockClasses.findIndex(c => c.id === classId);
-    if (classIndex !== -1) {
-      mockClasses[classIndex].enrolledStudents += 1;
-    }
+    // Update cached class's enrolled count
+    classData.enrolledStudents += 1;
 
     return enrollment;
   } catch (error) {
@@ -260,16 +262,16 @@ export const enrollInClass = async (classId, userId = 'user1') => {
   }
 };
 
-export const unenrollFromClass = async (classId, userId = 'user1') => {
+export const unenrollFromClass = async (classId) => {
   try {
     const enrollments = getEnrollments();
-    const updatedEnrollments = enrollments.filter(e => e.classId !== classId);
+    const updatedEnrollments = enrollments.filter((e) => e.classId !== classId);
     localStorage.setItem('enrollments', JSON.stringify(updatedEnrollments));
 
-    // Update class enrolled count
-    const classIndex = mockClasses.findIndex(c => c.id === classId);
-    if (classIndex !== -1 && mockClasses[classIndex].enrolledStudents > 0) {
-      mockClasses[classIndex].enrolledStudents -= 1;
+    // Update cached class's enrolled count
+    const classData = await getClassById(classId);
+    if (classData && classData.enrolledStudents > 0) {
+      classData.enrolledStudents -= 1;
     }
 
     return true;
@@ -288,13 +290,13 @@ export const getEnrollments = () => {
   }
 };
 
-export const getEnrolledClasses = async (userId = 'user1') => {
+export const getEnrolledClasses = async () => {
   try {
     const enrollments = getEnrollments();
     const classes = await getClasses();
-    
-    const enrolledClassIds = enrollments.map(e => e.classId);
-    return classes.filter(c => enrolledClassIds.includes(c.id));
+
+    const enrolledClassIds = enrollments.map((e) => e.classId);
+    return classes.filter((c) => enrolledClassIds.includes(c.id));
   } catch (error) {
     handleError(error, 'get enrolled classes');
   }
@@ -302,39 +304,23 @@ export const getEnrolledClasses = async (userId = 'user1') => {
 
 export const isEnrolled = (classId) => {
   const enrollments = getEnrollments();
-  return enrollments.some(e => e.classId === classId);
+  return enrollments.some((e) => e.classId === classId);
 };
 
 // Instructors API
 export const getInstructors = async () => {
-  try {
-    if (!isFirebaseConfigured()) {
-      return mockInstructors;
-    }
-
-    const instructorsRef = collection(db, 'instructors');
-    const snapshot = await getDocs(instructorsRef);
-    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-  } catch (error) {
-    console.warn('Using mock instructors data');
-    return mockInstructors;
+  if (!instructorsCache) {
+    instructorsCache = await fetchJSON(DATA_ENDPOINTS.instructors, fallbackInstructors);
   }
+  return instructorsCache;
 };
 
 // Gallery API
 export const getGalleryImages = async () => {
-  try {
-    if (!isFirebaseConfigured()) {
-      return mockGallery;
-    }
-
-    const galleryRef = collection(db, 'gallery');
-    const snapshot = await getDocs(galleryRef);
-    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-  } catch (error) {
-    console.warn('Using mock gallery data');
-    return mockGallery;
+  if (!galleryCache) {
+    galleryCache = await fetchJSON(DATA_ENDPOINTS.gallery, fallbackGallery);
   }
+  return galleryCache;
 };
 
 export default {

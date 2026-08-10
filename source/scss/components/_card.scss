@@ -1,6 +1,7 @@
 // Card Component
 .card {
   @include card;
+
   overflow: hidden;
   transition: all $transition-base;
 
@@ -26,6 +27,7 @@
     font-weight: $font-weight-semibold;
     color: $dark-color;
     margin-bottom: $spacing-sm;
+
     @include text-clamp(2);
   }
 
@@ -42,11 +44,13 @@
     font-size: $font-size-base;
     color: $text-color;
     line-height: $line-height-base;
+
     @include text-clamp(3);
   }
 
   &__meta {
     @include flex-between;
+
     flex-wrap: wrap;
     gap: $spacing-sm;
     margin-bottom: $spacing-md;
@@ -69,21 +73,25 @@
 
   &__footer {
     @include flex-between;
+
     gap: $spacing-sm;
   }
 
   &__button {
     @include button-base;
     @include button-variant($primary-color);
+
     flex: 1;
 
     &--secondary {
       @include button-variant($white-color, $primary-color);
+
       border: 2px solid $primary-color;
     }
 
     &--disabled {
       @include button-variant($border-color, $text-light);
+
       cursor: not-allowed;
 
       &:hover {
@@ -125,6 +133,7 @@
 
   &__spots {
     @include flex-between;
+
     padding: $spacing-sm;
     background-color: $light-color;
     border-radius: $border-radius-md;

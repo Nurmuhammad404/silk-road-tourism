@@ -1,17 +1,16 @@
 // Main JavaScript Module
-import { 
-  getClasses, 
-  getClassById, 
-  enrollInClass, 
+import {
+  getClasses,
+  getClassById,
+  enrollInClass,
   unenrollFromClass,
   isEnrolled,
   getInstructors,
-  getGalleryImages,
-  getEnrolledClasses
+  getGalleryImages
 } from './api.js';
 
 // Mobile Menu Toggle
-const initMobileMenu = () => {
+export const initMobileMenu = () => {
   const mobileToggle = document.getElementById('mobileToggle');
   const mobileMenu = document.getElementById('mobileMenu');
 
@@ -107,7 +106,7 @@ export const createInstructorCard = (instructor) => {
 };
 
 // Load Featured Classes (Home Page)
-const loadFeaturedClasses = async () => {
+export const loadFeaturedClasses = async () => {
   const container = document.getElementById('featuredClasses');
   if (!container) return;
 
@@ -123,7 +122,7 @@ const loadFeaturedClasses = async () => {
 };
 
 // Load Instructors (Home Page)
-const loadInstructors = async () => {
+export const loadInstructors = async () => {
   const container = document.getElementById('instructorsList');
   if (!container) return;
 
@@ -343,10 +342,14 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   loadFeaturedClasses();
   loadInstructors();
+  initGallery();
 });
 
 export default {
   createClassCard,
   createInstructorCard,
+  initMobileMenu,
+  loadFeaturedClasses,
+  loadInstructors,
   initGallery
 };

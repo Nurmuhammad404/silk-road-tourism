@@ -62,7 +62,7 @@ const renderPaginationControls = () => {
   const pageNumbers = getPageNumbers();
   pageNumbers.forEach(page => {
     if (page === '...') {
-      paginationHTML += `<span class="pagination__button pagination__button--disabled">...</span>`;
+      paginationHTML += '<span class="pagination__button pagination__button--disabled">...</span>';
     } else {
       paginationHTML += `
         <button 

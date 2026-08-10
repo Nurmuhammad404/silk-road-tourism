@@ -1,10 +1,12 @@
 // Calendar Component
 .calendar {
   @include card;
+
   padding: $spacing-xl;
 
   &__header {
     @include flex-between;
+
     margin-bottom: $spacing-lg;
   }
 
@@ -65,7 +67,9 @@
 
   &__day {
     aspect-ratio: 1;
+
     @include flex-center;
+
     border: 1px solid $border-color;
     border-radius: $border-radius-md;
     font-size: $font-size-base;
