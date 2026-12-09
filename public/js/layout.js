@@ -44,7 +44,7 @@ export function languageSwitchHtml() {
 }
 
 export function sliderHtml(slides) {
-  const items = slides.map((s, i) => `<figure class="slider__slide" aria-label="${i + 1} / ${slides.length}"><img class="slider__image" src="${escapeHtml(s.image)}" alt="" width="1600" height="420"${i ? ' loading="lazy"' : ''}><figcaption class="slider__caption"><span class="slider__title">${escapeHtml(localize(s.title))}</span><span class="slider__text">${escapeHtml(localize(s.text))}</span></figcaption></figure>`).join('');
+  const items = slides.map((s, i) => `<figure class="slider__slide" aria-label="${i + 1} / ${slides.length}"><img class="slider__image" src="${escapeHtml(s.image)}" alt="" width="1600" height="420"${i ? ' loading="lazy"' : ''}${s.position ? ` style="object-position:${escapeHtml(s.position)}"` : ''}><figcaption class="slider__caption"><span class="slider__title">${escapeHtml(localize(s.title))}</span><span class="slider__text">${escapeHtml(localize(s.text))}</span></figcaption></figure>`).join('');
   const dots = slides.map((_, i) => `<button class="slider__dot" type="button" aria-label="${escapeHtml(t('slider.goTo', { n: i + 1 }))}"></button>`).join('');
   return `<section class="slider" aria-roledescription="carousel" aria-label="${escapeHtml(t('site.name'))}">
     <div class="slider__track">${items}</div>

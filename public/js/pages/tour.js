@@ -21,7 +21,7 @@ export function tourDetailHtml(tour, user, bookings, lang) {
   const included = tour.included.map((key) => `<li class="checklist__item">${escapeHtml(t(`inc.${key}`))}</li>`).join('');
   return `<article class="tour">
     <header class="tour__hero">
-      <img class="tour__image" src="${escapeHtml(tour.image)}" alt="" width="1200" height="780">
+      <img class="tour__image" src="${escapeHtml(tour.image)}" alt="" width="1200" height="780"${tour.position ? ` style="object-position:${escapeHtml(tour.position)}"` : ''}>
       <div class="tour__hero-text">
         <p class="tour__meta"><span class="badge badge--${tour.type}">${escapeHtml(t(`type.${tour.type}`))}</span> <span class="badge">${escapeHtml(t(`cat.${tour.category}`))}</span></p>
         <h1 class="tour__title">${escapeHtml(localize(tour.title))}</h1>
@@ -33,7 +33,7 @@ export function tourDetailHtml(tour, user, bookings, lang) {
         <div class="facts__row"><dt>${escapeHtml(t('tour.when'))}</dt><dd><time datetime="${tour.date}">${escapeHtml(formatDate(tour.date, lang))}</time>, ${escapeHtml(tour.time)}</dd></div>
         <div class="facts__row"><dt>${escapeHtml(t('tour.where'))}</dt><dd>${escapeHtml(t(`city.${tour.city}`))}</dd></div>
         <div class="facts__row"><dt>${escapeHtml(t('tour.duration'))}</dt><dd>${escapeHtml(t('card.hours', { n: tour.durationHours }))}</dd></div>
-        <div class="facts__row"><dt>${escapeHtml(t('tour.price'))}</dt><dd>${formatPrice(tour.price)} ${escapeHtml(t('card.perPerson'))}</dd></div>
+        <div class="facts__row"><dt>${escapeHtml(t('tour.price'))}</dt><dd>${formatPrice(tour.price, lang)} ${escapeHtml(t('card.perPerson'))}</dd></div>
         <div class="facts__row"><dt>${escapeHtml(t('tour.rating'))}</dt><dd>★ ${tour.rating}</dd></div>
       </dl>
       <h2 class="tour__heading">${escapeHtml(t('tour.schedule'))}</h2>

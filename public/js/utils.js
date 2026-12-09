@@ -27,8 +27,26 @@ export function formatDate(iso, lang = 'en', options = { day: 'numeric', month: 
   return new Intl.DateTimeFormat(localeFor(lang), options).format(parseIsoDate(iso));
 }
 
-export function formatPrice(amount) {
-  return `$${Number(amount).toLocaleString('en-US')}`;
+/** Fixed demo exchange rate (prices in the data are stored in USD). */
+export const UZS_PER_USD = 12500;
+
+export const currencyFor = (lang) => (lang === 'uz' ? 'UZS' : 'USD');
+
+/** USD -> price in the currency used by the language (UZS rounded to 1 000 so'm). */
+export function convertPrice(usd, lang = 'en') {
+  return currencyFor(lang) === 'UZS' ? Math.round((usd * UZS_PER_USD) / 1000) * 1000 : usd;
+}
+
+/** Price typed/shown in the language's currency -> USD. */
+export function toUsd(amount, lang = 'en') {
+  return currencyFor(lang) === 'UZS' ? amount / UZS_PER_USD : amount;
+}
+
+export function formatPrice(usd, lang = 'en') {
+  const value = convertPrice(Number(usd), lang);
+  return currencyFor(lang) === 'UZS'
+    ? `${value.toLocaleString('en-US').replace(/,/g, ' ')} so'm`
+    : `$${value.toLocaleString('en-US')}`;
 }
 
 export function clamp(value, min, max) {

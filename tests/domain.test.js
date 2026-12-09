@@ -115,7 +115,7 @@ describe('filter & sort', () => {
     expect(flt.filterTours(tours, { maxPrice: '30' }).every((x) => x.price <= 30)).toBe(true);
     expect(flt.filterTours(tours, { maxPrice: 0 }).length).toBe(0);
     expect(flt.filterTours(tours, { onlyAvailable: true }).some((x) => x.id === 2)).toBe(false);
-    expect(flt.filterTours(tours).length).toBe(12);
+    expect(flt.filterTours(tours).length).toBe(tours.length);
   });
   it('sorts by every key without mutating', () => {
     const copy = [...tours];
@@ -126,10 +126,17 @@ describe('filter & sort', () => {
     expect(flt.sortTours(tours, 'title')[0].id).toBe(5);
     expect(flt.sortTours(tours, 'date')[0].id).toBe(1);
     expect(flt.sortTours(tours, 'bogus')[0].id).toBe(1);
-    expect(flt.sortTours(tours)).toHaveLength(12);
+    expect(flt.sortTours(tours)).toHaveLength(tours.length);
     expect(tours).toEqual(copy);
     const sameDay = [{ ...tours[0], id: 90, time: '12:00' }, { ...tours[0], id: 91, time: '08:00' }];
     expect(flt.sortTours(sameDay, 'date')[0].id).toBe(91);
+  });
+  it('includes the Islamic Civilization Center tour in Tashkent', () => {
+    const tour = tours.find((x) => x.id === 13);
+    expect(tour.title.en).toMatch(/Islamic Civilization/);
+    expect([tour.city, tour.category, tour.type]).toEqual(['tashkent', 'culture', 'tour']);
+    expect(flt.filterTours(tours, { query: 'islamic' }).map((x) => x.id)).toEqual([13]);
+    expect(cmp.tourCardHtml(tour, { bookings: [], lang: 'en' })).toContain('object-position:50% 85%');
   });
   it('lists unique values', () => {
     expect(flt.uniqueValues(tours, 'city')).toContain('tashkent');
@@ -145,7 +152,7 @@ describe('pagination', () => {
     expect(pg.clampPage('9', 12)).toBe(2);
     expect(pg.clampPage('x', 12)).toBe(1);
     const p = pg.paginate(tours, 2);
-    expect(p).toMatchObject({ page: 2, pages: 2 });
+    expect(p).toMatchObject({ page: 2, pages: Math.ceil(tours.length / pg.PAGE_SIZE) });
     expect(p.items.map((x) => x.id)).toEqual([7, 8, 9, 10, 11, 12]);
     expect(pg.paginate(tours).items).toHaveLength(6);
   });
@@ -289,10 +296,10 @@ describe('components', () => {
   });
   it('collects unique photo credits and renders attribution links', () => {
     const credits = cmp.collectCredits(tours, [tours[0]], [{ no: 'credit' }]);
-    expect(credits).toHaveLength(12);
+    expect(credits).toHaveLength(tours.length);
     const box = document.createElement('ul');
     cmp.renderCredits(box, credits);
-    expect(box.querySelectorAll('li')).toHaveLength(12);
+    expect(box.querySelectorAll('li')).toHaveLength(tours.length);
     expect(box.querySelector('a').href).toContain('commons.wikimedia.org');
     expect(box.textContent).toMatch(/CC BY/);
   });

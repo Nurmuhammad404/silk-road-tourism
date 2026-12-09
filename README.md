@@ -28,6 +28,17 @@ limited-seat registration, and a personal calendar of the tours you are register
 - `public/data` – tours, gallery, bureau and translation JSON
 - `tests` – Jest tests
 
-## Notes
-- Passwords are hashed with a salted hash for demo purposes only; a real system needs a server.
-- Gallery photos are real images from Wikimedia Commons (author, license and source are in `public/data/gallery.json` and shown in the lightbox). Tour cards, the banner slider and the hero use real Commons photos too; all credits are listed on the About page.
+## Run it locally
+Requires [Node.js](https://nodejs.org) (with npm).
+
+```bash
+npm install     # first time only
+npm start       # compiles the Sass and serves the site
+```
+
+Open http://localhost:3000 and press `Ctrl+C` in the terminal to stop.
+
+- Always use `npm start`. Opening `public/index.html` directly does not work, because the app loads its data with `fetch`, which browsers block on `file://` pages.
+- If port 3000 is busy, stop the old server first (`pkill -f "serve public"` on macOS/Linux).
+- Accounts and registrations are saved in the browser's `localStorage`; clear the site data in the dev tools to reset them.
+- Quality checks: `npm run lint` and `npm test`.

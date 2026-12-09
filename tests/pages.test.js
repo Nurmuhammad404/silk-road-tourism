@@ -42,8 +42,9 @@ describe('layout', () => {
   it('renders the language switch, slider and breadcrumbs', () => {
     expect(layout.languageSwitchHtml()).toContain('<option value="en" selected>');
     const slider = layout.sliderHtml(bureau.slides);
-    expect((slider.match(/slider__slide"/g) || []).length).toBe(4);
-    expect((slider.match(/slider__dot"/g) || []).length).toBe(4);
+    expect((slider.match(/slider__slide"/g) || []).length).toBe(bureau.slides.length);
+    expect((slider.match(/slider__dot"/g) || []).length).toBe(bureau.slides.length);
+    expect(slider).toContain('style="object-position:50% 30%"');
     const crumbs = document.createElement('nav');
     layout.renderBreadcrumbs(crumbs, [{ label: 'Tours', href: 'tours.html' }, { label: 'Tour X' }]);
     expect(crumbs.querySelectorAll('.breadcrumbs__item')).toHaveLength(3);
@@ -57,7 +58,9 @@ describe('layout', () => {
     loadPage('index');
     await layout.initLayout({ page: 'home', trail: [] });
     const header = document.getElementById('site-header');
-    expect(header.querySelectorAll('.slider__slide')).toHaveLength(4);
+    expect(header.querySelectorAll('.slider__slide')).toHaveLength(bureau.slides.length);
+    expect(header.querySelectorAll('.slider__title')[1].textContent).toBe('Modern Tashkent');
+    expect(header.querySelectorAll('.slider__title')[2].textContent).toBe('Mountains near Tashkent');
     const toggle = header.querySelector('.header__toggle');
     toggle.click();
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
@@ -172,6 +175,13 @@ describe('tours page', () => {
     const v = toursPage.applyState(tours, { ...toursPage.DEFAULT_STATE, type: 'event', page: 5 }, []);
     expect(v).toMatchObject({ total: 4, page: 1, pages: 1 });
   });
+  it('treats the max price in the language currency', () => {
+    const state = { ...toursPage.DEFAULT_STATE, maxPrice: '400000' }; // 400 000 UZS = 32 USD
+    const uz = toursPage.applyState(tours, state, [], 'uz');
+    expect(uz.items.every((x) => x.price <= 32)).toBe(true);
+    expect(uz.total).toBeGreaterThan(0);
+    expect(toursPage.applyState(tours, { ...state, maxPrice: '32' }, [], 'en').total).toBe(uz.total);
+  });
   it('fills selects and syncs the form', () => {
     loadPage('tours');
     const form = document.getElementById('filters');
@@ -187,7 +197,7 @@ describe('tours page', () => {
     await initI18n();
     await toursPage.init();
     expect(document.querySelectorAll('.card')).toHaveLength(6);
-    expect(document.getElementById('count').textContent).toBe('12 found');
+    expect(document.getElementById('count').textContent).toBe(`${tours.length} found`);
     document.querySelector('[data-page="2"]').click();
     expect(document.querySelectorAll('.card')).toHaveLength(6);
     expect(window.location.search).toContain('page=2');
@@ -281,6 +291,14 @@ describe('tour page', () => {
     book.click();
     expect(document.querySelector('.tour__title')).not.toBeNull();
   });
+  it('shows dollars by default and UZS for Uzbek', async () => {
+    setUrl('?id=1');
+    loadPage('tour');
+    await initI18n();
+    await tourPage.init();
+    expect(document.querySelector('.facts').textContent).toContain('$45');
+    expect(tourPage.tourDetailHtml(tours[0], null, [], 'uz')).toContain("563 000 so'm");
+  });
   it('shows an error for unknown tours and failed loads', async () => {
     setUrl('?id=999');
     loadPage('tour');
@@ -304,7 +322,7 @@ describe('gallery page', () => {
     await initI18n();
     await galleryPage.init();
     const imgs = [...document.querySelectorAll('.gallery__image')];
-    expect(imgs).toHaveLength(10);
+    expect(imgs).toHaveLength(gallery.length);
     expect(imgs.every((i) => i.getAttribute('width') === '300' && i.getAttribute('height') === '300')).toBe(true);
     expect(new Set(gallery.map((g) => `${g.width}x${g.height}`)).size).toBeGreaterThan(3);
     expect(galleryPage.getTrail()).toHaveLength(1);
@@ -341,7 +359,7 @@ describe('contacts page', () => {
     expect(url).toContain('openstreetmap.org/export/embed.html');
     expect(url).toContain('marker=41.3111%2C69.2797');
     expect(contacts.getTrail()).toHaveLength(2);
-    expect(contacts.contactsHtml(bureau)).toContain('tel:+998712000000');
+    expect(contacts.contactsHtml(bureau)).toContain('tel:+998934447464');
   });
   it('shows details, a map iframe and validates the form', async () => {
     loadPage('contacts');
@@ -350,7 +368,7 @@ describe('contacts page', () => {
     const map = document.getElementById('map');
     expect(map.getAttribute('src')).toContain('openstreetmap');
     expect(map.title).toBe('Map with the bureau location');
-    expect(document.getElementById('contact-details').textContent).toContain('Amir Temur');
+    expect(document.getElementById('contact-details').textContent).toContain('No office yet');
     const form = document.getElementById('contact-form');
     form.reportValidity = jest.fn();
     form.dispatchEvent(new Event('submit', { cancelable: true }));

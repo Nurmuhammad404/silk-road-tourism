@@ -5,12 +5,12 @@
     "uz": "«Ipak yo'li» turizm byurosi"
   },
   "address": {
-    "en": "12 Amir Temur Avenue, Tashkent, Uzbekistan",
-    "ru": "пр. Амира Темура, 12, Ташкент, Узбекистан",
-    "uz": "Amir Temur shoh ko'chasi 12, Toshkent, O'zbekiston"
+    "en": "No office yet – we work from wherever the tour starts. Look for the person with the flag and a thermos of tea (Tashkent).",
+    "ru": "Офиса пока нет – мы работаем там, где начинается тур. Ищите человека с флажком и термосом чая (Ташкент).",
+    "uz": "Hozircha ofisimiz yo'q – tur qayerdan boshlansa, o'sha yerda ishlaymiz. Bayroqcha va choynak ko'targan odamni qidiring (Toshkent)."
   },
-  "phone": "+998 71 200 00 00",
-  "email": "info@silkroad-bureau.example",
+  "phone": "+998 93 444 74 64",
+  "email": "sobirovnurmuhammad@gmail.com",
   "hours": {
     "en": "Mon–Sat 09:00–18:00",
     "ru": "Пн–Сб 09:00–18:00",
@@ -23,7 +23,7 @@
   "stats": [
     {
       "key": "tours",
-      "value": 12
+      "value": 13
     },
     {
       "key": "guides",
@@ -55,6 +55,25 @@
         "author": "Bernard Gagnon",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Registan_01.jpg"
+      }
+    },
+    {
+      "image": "img/slides/slide-5.jpg",
+      "position": "50% 30%",
+      "credit": {
+        "author": "Mysportedit",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tashkent_City_Park_at_night_2.jpg"
+      },
+      "title": {
+        "en": "Modern Tashkent",
+        "ru": "Современный Ташкент",
+        "uz": "Zamonaviy Toshkent"
+      },
+      "text": {
+        "en": "Skyscrapers, parks and museums",
+        "ru": "Небоскрёбы, парки и музеи",
+        "uz": "Osmono'par binolar, bog'lar va muzeylar"
       }
     },
     {

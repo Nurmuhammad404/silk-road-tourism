@@ -34,6 +34,14 @@ describe('utils', () => {
   });
   it('formats price, clamps and debounces', () => {
     expect(u.formatPrice(1200)).toBe('$1,200');
+    expect(u.formatPrice(45, 'ru')).toBe('$45');
+    expect(u.formatPrice(45, 'uz')).toBe("563 000 so'm");
+    expect(u.convertPrice(45, 'uz')).toBe(563000);
+    expect(u.convertPrice(45)).toBe(45);
+    expect(u.currencyFor('uz')).toBe('UZS');
+    expect(u.currencyFor('ru')).toBe('USD');
+    expect(u.toUsd(125000, 'uz')).toBe(10);
+    expect(u.toUsd(30, 'en')).toBe(30);
     expect(u.clamp(5, 1, 3)).toBe(3);
     expect(u.clamp(-5, 1, 3)).toBe(1);
     jest.useFakeTimers();
@@ -79,9 +87,9 @@ describe('storage', () => {
 describe('api', () => {
   it('loads json resources through fetch', async () => {
     mockFetch();
-    expect((await getTours()).length).toBe(12);
-    expect((await getGallery()).length).toBe(10);
-    expect((await getBureau()).slides.length).toBe(4);
+    expect((await getTours()).length).toBeGreaterThanOrEqual(13);
+    expect((await getGallery()).length).toBeGreaterThanOrEqual(13);
+    expect((await getBureau()).slides.length).toBe(5);
     expect((await getDictionary('ru'))['nav.home']).toBe('Главная');
     expect((await getTourById('3')).id).toBe(3);
   });

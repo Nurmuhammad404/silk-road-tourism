@@ -18,7 +18,7 @@ export function tourCardHtml(tour, { bookings, userId = null, lang }) {
   const title = escapeHtml(localize(tour.title));
   const booked = userId && hasBooking(userId, tour.id, bookings);
   return `<article class="card">
-    <a class="card__media" href="tour.html?id=${tour.id}" tabindex="-1" aria-hidden="true"><img class="card__image" src="${escapeHtml(tour.image)}" alt="" width="800" height="520" loading="lazy">
+    <a class="card__media" href="tour.html?id=${tour.id}" tabindex="-1" aria-hidden="true"><img class="card__image" src="${escapeHtml(tour.image)}" alt="" width="800" height="520" loading="lazy"${tour.position ? ` style="object-position:${escapeHtml(tour.position)}"` : ''}>
       <span class="card__date" aria-hidden="true"><strong>${parseIsoDate(tour.date).getDate()}</strong>${escapeHtml(formatDate(tour.date, lang, { month: 'short' }))}</span>
       <span class="card__rating" aria-hidden="true">★ ${tour.rating}</span></a>
     <div class="card__body">
@@ -28,7 +28,7 @@ export function tourCardHtml(tour, { bookings, userId = null, lang }) {
       <p class="card__summary">${escapeHtml(localize(tour.summary))}</p>
       ${seatsMeterHtml(tour, bookings)}
       <div class="card__footer">
-        <p class="card__price">${formatPrice(tour.price)} <span class="card__per">${escapeHtml(t('card.perPerson'))}</span></p>
+        <p class="card__price">${formatPrice(tour.price, lang)} <span class="card__per">${escapeHtml(t('card.perPerson'))}</span></p>
         ${booked ? `<span class="badge badge--success">${escapeHtml(t('card.booked'))}</span>` : ''}
         <a class="button button--small" href="tour.html?id=${tour.id}">${escapeHtml(t('card.details'))}</a>
       </div>

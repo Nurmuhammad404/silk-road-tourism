@@ -6,7 +6,7 @@ import { handleError } from '../errors.js';
 import { filterTours, SORT_OPTIONS, sortTours, uniqueValues } from '../filter.js';
 import { getLang, t } from '../i18n.js';
 import { paginate, renderPagination } from '../pagination.js';
-import { buildQuery, debounce, parseQuery } from '../utils.js';
+import { buildQuery, currencyFor, debounce, parseQuery, toUsd } from '../utils.js';
 
 export const getTrail = () => [{ label: t('nav.tours') }];
 
@@ -70,8 +70,10 @@ export function writeForm(form, state) {
   f.sort.value = state.sort;
 }
 
-export function applyState(tours, state, bookings) {
-  const filtered = filterTours(tours, state, bookings);
+export function applyState(tours, state, bookings, lang = 'en') {
+  // the max-price box is in the displayed currency (USD or UZS), data is in USD
+  const maxPrice = state.maxPrice === '' ? '' : toUsd(Number(state.maxPrice), lang);
+  const filtered = filterTours(tours, { ...state, maxPrice }, bookings);
   return { total: filtered.length, ...paginate(sortTours(filtered, state.sort, bookings), state.page) };
 }
 
@@ -88,12 +90,13 @@ export async function init() {
   fillSelect(form.elements.type, ['tour', 'event'], (v) => t(`type.${v}`), state.type);
   fillSelect(form.elements.city, uniqueValues(tours, 'city'), (v) => t(`city.${v}`), state.city);
   form.elements.sort.innerHTML = SORT_OPTIONS.map((key) => `<option value="${key}">${t(`sort.${key}`)}</option>`).join('');
+  form.elements.maxPrice.step = currencyFor(getLang()) === 'UZS' ? 50000 : 5;
   writeForm(form, state);
 
   function render() {
     try {
       const bookings = getBookings();
-      const view = applyState(tours, state, bookings);
+      const view = applyState(tours, state, bookings, getLang());
       state = { ...state, page: view.page };
       window.history.replaceState(null, '', `${window.location.pathname}${searchFromState(state)}`);
       count.textContent = t('tours.results', { n: view.total });

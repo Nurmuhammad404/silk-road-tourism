@@ -158,5 +158,53 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:View_from_Hotel_Uzbekistan_in_Tashkent_2.jpg"
     }
+  },
+  {
+    "id": 11,
+    "src": "img/gallery/photo-11.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": {
+      "en": "Magic City Park at dusk",
+      "ru": "Парк Magic City на закате",
+      "uz": "Magic City bog'i shom paytida"
+    },
+    "credit": {
+      "author": "Alpasli",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Magic_City_Park_20.jpg"
+    }
+  },
+  {
+    "id": 12,
+    "src": "img/gallery/photo-12.jpg",
+    "width": 1280,
+    "height": 720,
+    "caption": {
+      "en": "Tashkent Planetarium at night",
+      "ru": "Ташкентский планетарий ночью",
+      "uz": "Toshkent planetariysi kechasi"
+    },
+    "credit": {
+      "author": "Mysportedit",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tashkent_Planetarium_at_night.jpg"
+    }
+  },
+  {
+    "id": 13,
+    "src": "img/gallery/photo-13.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": {
+      "en": "Inside the Center of Islamic Civilization",
+      "ru": "Внутри Центра исламской цивилизации",
+      "uz": "Islom sivilizatsiyasi markazi ichida"
+    },
+    "credit": {
+      "author": "Зинҳор Насрӣ",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Center_of_Islamic_Civilization_of_Uzbekistan_Tashkent_2026_054.jpg"
+    }
   }
 ]

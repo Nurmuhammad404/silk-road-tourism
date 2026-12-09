@@ -633,5 +633,58 @@
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Samarkand,_light_show_at_the_Registan_(6237905701).jpg"
     }
+  },
+  {
+    "id": 13,
+    "type": "tour",
+    "category": "culture",
+    "city": "tashkent",
+    "date": "2027-04-17",
+    "time": "10:00",
+    "durationHours": 3,
+    "price": 25,
+    "capacity": 25,
+    "booked": 9,
+    "rating": 4.8,
+    "image": "img/tours/tour-13.jpg",
+    "credit": {
+      "author": "Зинҳор Насрӣ",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Center_of_Islamic_Civilization_of_Uzbekistan_Tashkent_2026_001.jpg"
+    },
+    "title": {
+      "en": "Tashkent: Center of Islamic Civilization",
+      "ru": "Ташкент: Центр исламской цивилизации",
+      "uz": "Toshkent: Islom sivilizatsiyasi markazi"
+    },
+    "summary": {
+      "en": "A guided visit to the modern Center of Islamic Civilization: exhibitions on science, art and the heritage of the Silk Road.",
+      "ru": "Экскурсия по современному Центру исламской цивилизации: выставки о науке, искусстве и наследии Шёлкового пути.",
+      "uz": "Zamonaviy Islom sivilizatsiyasi markaziga ekskursiya: fan, san'at va Ipak yo'li merosi haqidagi ko'rgazmalar."
+    },
+    "schedule": [
+      [
+        "10:00",
+        "pickup"
+      ],
+      [
+        "10:30",
+        "monuments"
+      ],
+      [
+        "12:00",
+        "tea"
+      ],
+      [
+        "13:00",
+        "return"
+      ]
+    ],
+    "included": [
+      "guide",
+      "tickets",
+      "tea"
+    ],
+    "position": "50% 85%"
   }
 ]
