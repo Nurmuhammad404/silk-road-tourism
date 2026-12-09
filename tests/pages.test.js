@@ -315,13 +315,17 @@ describe('gallery page', () => {
     const dialog = document.getElementById('lightbox');
     document.querySelector('.gallery__item').click();
     expect(dialog.hasAttribute('open')).toBe(true);
-    expect(dialog.querySelector('.lightbox__caption').textContent).toContain('800 × 500');
+    expect(dialog.querySelector('.lightbox__caption').textContent).toContain('1280 × 734');
+    expect(dialog.querySelector('.lightbox__credit a').href).toContain('commons.wikimedia.org');
+    expect(dialog.querySelector('.lightbox__credit').textContent).toContain('CC BY-SA 2.0');
     document.querySelector('.lightbox__close').click();
     expect(dialog.hasAttribute('open')).toBe(false);
     document.getElementById('gallery').click();
     dialog.showModal = jest.fn();
     dialog.close = jest.fn();
     galleryPage.openLightbox(dialog, gallery[1]);
+    galleryPage.openLightbox(dialog, { ...gallery[1], credit: undefined });
+    expect(dialog.querySelector('.lightbox__credit').textContent).toBe('');
     expect(dialog.showModal).toHaveBeenCalled();
     dialog.click();
     expect(dialog.close).toHaveBeenCalled();

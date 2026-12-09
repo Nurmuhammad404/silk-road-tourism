@@ -1,112 +1,162 @@
 [
   {
     "id": 1,
-    "src": "img/gallery/photo-1.svg",
-    "width": 800,
-    "height": 500,
+    "src": "img/gallery/photo-1.jpg",
+    "width": 1280,
+    "height": 734,
     "caption": {
       "en": "Registan Square at sunset",
       "ru": "Площадь Регистан на закате",
       "uz": "Registon maydoni shom paytida"
+    },
+    "credit": {
+      "author": "Fulvio Spada from Torino, Italy",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_the_Registan,_Samarkand_(4934699224).jpg"
     }
   },
   {
     "id": 2,
-    "src": "img/gallery/photo-2.svg",
-    "width": 500,
-    "height": 800,
+    "src": "img/gallery/photo-2.jpg",
+    "width": 960,
+    "height": 1344,
     "caption": {
-      "en": "Chimgan peaks",
-      "ru": "Вершины Чимгана",
-      "uz": "Chimyon cho'qqilari"
+      "en": "Kalyan Minaret, Bukhara",
+      "ru": "Минарет Калян, Бухара",
+      "uz": "Kalon minorasi, Buxoro"
+    },
+    "credit": {
+      "author": "Bgag",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kalan_Minaret_04.jpg"
     }
   },
   {
     "id": 3,
-    "src": "img/gallery/photo-3.svg",
-    "width": 640,
-    "height": 640,
+    "src": "img/gallery/photo-3.jpg",
+    "width": 1280,
+    "height": 928,
     "caption": {
-      "en": "Kyzylkum dunes",
-      "ru": "Дюны Кызылкума",
-      "uz": "Qizilqum qumtepalari"
+      "en": "West Gate of Khiva",
+      "ru": "Западные ворота Хивы",
+      "uz": "Xivaning G'arbiy darvozasi"
+    },
+    "credit": {
+      "author": "Petar Milošević",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ota_Darvaza_aka_West_Gates,_Khiva_(Ota_Darvaza,_%D0%90%D1%82%D0%B0-%D0%B4%D0%B0%D1%80%D0%B2%D0%B0%D0%B7%D0%B0).jpg"
     }
   },
   {
     "id": 4,
-    "src": "img/gallery/photo-4.svg",
-    "width": 1000,
-    "height": 400,
+    "src": "img/gallery/photo-4.jpg",
+    "width": 1280,
+    "height": 960,
     "caption": {
-      "en": "Chorsu Bazaar stalls",
-      "ru": "Прилавки базара Чорсу",
-      "uz": "Chorsu bozori peshtaxtalari"
+      "en": "Greater Chimgan peak",
+      "ru": "Вершина Большой Чимган",
+      "uz": "Katta Chimyon cho'qqisi"
+    },
+    "credit": {
+      "author": "Jabez at English Wikipedia",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Greater_Chimgan_Mountain.JPG"
     }
   },
   {
     "id": 5,
-    "src": "img/gallery/photo-5.svg",
-    "width": 400,
-    "height": 700,
+    "src": "img/gallery/photo-5.jpg",
+    "width": 1280,
+    "height": 854,
     "caption": {
-      "en": "Tashkent skyline",
-      "ru": "Панорама Ташкента",
-      "uz": "Toshkent manzarasi"
+      "en": "Yurts in the Kyzylkum at night",
+      "ru": "Юрты в Кызылкуме ночью",
+      "uz": "Qizilqumdagi yurtalar kechasi"
+    },
+    "credit": {
+      "author": "Carsten Siegel",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kazakh_yurts_at_night_in_the_Kyzylkum_desert,_Uzbekistan.jpg"
     }
   },
   {
     "id": 6,
-    "src": "img/gallery/photo-6.svg",
-    "width": 900,
-    "height": 600,
+    "src": "img/gallery/photo-6.jpg",
+    "width": 1280,
+    "height": 853,
     "caption": {
-      "en": "Bukhara at night",
-      "ru": "Ночная Бухара",
-      "uz": "Kechki Buxoro"
+      "en": "Chorsu Bazaar, Tashkent",
+      "ru": "Базар Чорсу, Ташкент",
+      "uz": "Chorsu bozori, Toshkent"
+    },
+    "credit": {
+      "author": "Adam Harangozó",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chorsu_Bazaar_in_Tashkent_3.jpg"
     }
   },
   {
     "id": 7,
-    "src": "img/gallery/photo-7.svg",
-    "width": 600,
-    "height": 900,
+    "src": "img/gallery/photo-7.jpg",
+    "width": 1280,
+    "height": 851,
     "caption": {
-      "en": "Tien Shan trail",
-      "ru": "Тропа в Тянь-Шане",
-      "uz": "Tyan-Shan yo'lagi"
+      "en": "Ship graveyard, Moynaq",
+      "ru": "Кладбище кораблей, Мойнак",
+      "uz": "Kemalar qabristoni, Mo'ynoq"
+    },
+    "credit": {
+      "author": "THORSTEN",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Moynaq,_Aral_Lake,_Ship_Wrecks,_Uzbekistan.jpg"
     }
   },
   {
     "id": 8,
-    "src": "img/gallery/photo-8.svg",
-    "width": 720,
-    "height": 480,
+    "src": "img/gallery/photo-8.jpg",
+    "width": 1280,
+    "height": 823,
     "caption": {
-      "en": "Desert camp",
-      "ru": "Лагерь в пустыне",
-      "uz": "Cho'ldagi lager"
+      "en": "Shah-i-Zinda necropolis",
+      "ru": "Некрополь Шахи-Зинда",
+      "uz": "Shohizinda maqbarasi"
+    },
+    "credit": {
+      "author": "Bgag",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Shah-i-Zinda_02.jpg"
     }
   },
   {
     "id": 9,
-    "src": "img/gallery/photo-9.svg",
-    "width": 480,
-    "height": 480,
+    "src": "img/gallery/photo-9.jpg",
+    "width": 960,
+    "height": 1200,
     "caption": {
-      "en": "Spice market",
-      "ru": "Рынок специй",
-      "uz": "Ziravorlar bozori"
+      "en": "Spice stalls at Chorsu",
+      "ru": "Лавки со специями на Чорсу",
+      "uz": "Chorsuda ziravor peshtaxtalari"
+    },
+    "credit": {
+      "author": "ElenaLitera",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD,_%D1%80%D1%8B%D0%BD%D0%BE%D0%BA_%D0%A7%D0%BE%D1%80%D1%81%D1%83,_%D1%82%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D0%BB%D1%8F_%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D1%8F%D0%BC%D0%B8_(4).jpg"
     }
   },
   {
     "id": 10,
-    "src": "img/gallery/photo-10.svg",
-    "width": 1200,
-    "height": 500,
+    "src": "img/gallery/photo-10.jpg",
+    "width": 1280,
+    "height": 853,
     "caption": {
-      "en": "Khiva walls",
-      "ru": "Стены Хивы",
-      "uz": "Xiva devorlari"
+      "en": "Tashkent skyline",
+      "ru": "Панорама Ташкента",
+      "uz": "Toshkent manzarasi"
+    },
+    "credit": {
+      "author": "Adam Harangozó",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:View_from_Hotel_Uzbekistan_in_Tashkent_2.jpg"
     }
   }
 ]

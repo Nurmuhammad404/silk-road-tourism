@@ -14,6 +14,16 @@ export function openLightbox(dialog, photo) {
   dialog.querySelector('.lightbox__image').src = photo.src;
   dialog.querySelector('.lightbox__image').alt = caption;
   dialog.querySelector('.lightbox__caption').textContent = `${caption} (${photo.width} × ${photo.height})`;
+  const credit = dialog.querySelector('.lightbox__credit');
+  credit.textContent = '';
+  if (photo.credit) {
+    const link = document.createElement('a');
+    link.href = photo.credit.source;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = `${t('gallery.photo')}: ${photo.credit.author}, ${photo.credit.license} – Wikimedia Commons`;
+    credit.appendChild(link);
+  }
   if (typeof dialog.showModal === 'function') dialog.showModal();
   else dialog.setAttribute('open', '');
 }

@@ -30,4 +30,4 @@ limited-seat registration, and a personal calendar of the tours you are register
 
 ## Notes
 - Passwords are hashed with a salted hash for demo purposes only; a real system needs a server.
-- Illustrations are generated SVG placeholders; swap them for real photos in `public/img`.
+- Gallery photos are real images from Wikimedia Commons (author, license and source are in `public/data/gallery.json` and shown in the lightbox). Tour cards and the banner still use generated SVG illustrations.
