@@ -30,4 +30,4 @@ limited-seat registration, and a personal calendar of the tours you are register
 
 ## Notes
 - Passwords are hashed with a salted hash for demo purposes only; a real system needs a server.
-- Gallery photos are real images from Wikimedia Commons (author, license and source are in `public/data/gallery.json` and shown in the lightbox). Tour cards and the banner still use generated SVG illustrations.
+- Gallery photos are real images from Wikimedia Commons (author, license and source are in `public/data/gallery.json` and shown in the lightbox). Tour cards, the banner slider and the hero use real Commons photos too; all credits are listed on the About page.

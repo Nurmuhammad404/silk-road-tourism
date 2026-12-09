@@ -281,6 +281,21 @@ describe('components', () => {
     cmp.renderTourCards(box, tours.slice(0, 3), ctx());
     expect(box.querySelectorAll('.card')).toHaveLength(3);
   });
+  it('shows a date badge and rating on the card image', () => {
+    const html = cmp.tourCardHtml(tours[0], ctx());
+    expect(html).toContain('class="card__date"');
+    expect(html).toContain('<strong>16</strong>');
+    expect(html).toContain('★ 4.8');
+  });
+  it('collects unique photo credits and renders attribution links', () => {
+    const credits = cmp.collectCredits(tours, [tours[0]], [{ no: 'credit' }]);
+    expect(credits).toHaveLength(12);
+    const box = document.createElement('ul');
+    cmp.renderCredits(box, credits);
+    expect(box.querySelectorAll('li')).toHaveLength(12);
+    expect(box.querySelector('a').href).toContain('commons.wikimedia.org');
+    expect(box.textContent).toMatch(/CC BY/);
+  });
   it('renders stats', () => {
     const box = document.createElement('ul');
     cmp.renderStats(box, [{ key: 'guests', value: 48000 }]);

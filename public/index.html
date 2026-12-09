@@ -14,14 +14,17 @@
     <header class="header" id="site-header"></header>
     <nav class="breadcrumbs" id="breadcrumbs"></nav>
     <main class="app__main" id="main">
-      <section class="hero container">
+      <section class="hero">
+        <div class="hero__inner container">
+        <p class="hero__eyebrow" data-i18n="home.eyebrow"></p>
         <h1 class="hero__title" data-i18n="home.title"></h1>
         <p class="hero__lead" data-i18n="home.lead"></p>
         <form class="search" id="search-form" role="search">
           <label class="search__label" for="home-q" data-i18n="home.searchLabel"></label>
           <input class="search__input" id="home-q" name="q" type="search" data-i18n-attr="placeholder:home.searchPlaceholder">
-          <button class="button" type="submit" data-i18n="home.searchBtn"></button>
+          <button class="button button--accent" type="submit" data-i18n="home.searchBtn"></button>
         </form>
+        </div>
       </section>
       <section class="section container" aria-labelledby="featured-title">
         <div class="section__head">
@@ -34,13 +37,20 @@
         <div class="container">
           <h2 class="section__title" id="why-title" data-i18n="home.why"></h2>
           <div class="features">
-            <article class="features__item"><h3 class="features__title" data-i18n="home.why1.title"></h3><p data-i18n="home.why1.text"></p></article>
-            <article class="features__item"><h3 class="features__title" data-i18n="home.why2.title"></h3><p data-i18n="home.why2.text"></p></article>
-            <article class="features__item"><h3 class="features__title" data-i18n="home.why3.title"></h3><p data-i18n="home.why3.text"></p></article>
+            <article class="features__item"><span class="features__icon" aria-hidden="true">🧭</span><h3 class="features__title" data-i18n="home.why1.title"></h3><p data-i18n="home.why1.text"></p></article>
+            <article class="features__item"><span class="features__icon" aria-hidden="true">👥</span><h3 class="features__title" data-i18n="home.why2.title"></h3><p data-i18n="home.why2.text"></p></article>
+            <article class="features__item"><span class="features__icon" aria-hidden="true">↩️</span><h3 class="features__title" data-i18n="home.why3.title"></h3><p data-i18n="home.why3.text"></p></article>
           </div>
         </div>
       </section>
       <section class="section container" aria-label="Statistics"><ul class="stats" id="stats"></ul></section>
+      <section class="cta">
+        <div class="cta__inner container">
+          <h2 class="cta__title" data-i18n="home.ctaTitle"></h2>
+          <p class="cta__text" data-i18n="home.ctaText"></p>
+          <a class="button button--accent" href="tours.html" data-i18n="home.viewAll"></a>
+        </div>
+      </section>
     </main>
     <footer class="footer" id="site-footer"></footer>
   </div>

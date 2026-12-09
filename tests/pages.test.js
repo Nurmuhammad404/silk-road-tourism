@@ -154,6 +154,7 @@ describe('home & about pages', () => {
     await about.init();
     expect(document.querySelectorAll('.stats__item')).toHaveLength(4);
     expect(about.getTrail()[0].label).toBe('About us');
+    expect(document.querySelectorAll('#credits li').length).toBeGreaterThan(20);
   });
 });
 

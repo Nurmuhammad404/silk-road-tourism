@@ -1,6 +1,6 @@
 import { localize, t } from './i18n.js';
 import { hasBooking, seatPercent, seatsLeft, seatsTaken } from './bookings.js';
-import { escapeHtml, formatDate, formatPrice } from './utils.js';
+import { escapeHtml, formatDate, formatPrice, parseIsoDate } from './utils.js';
 
 export function seatsMeterHtml(tour, bookings) {
   const free = seatsLeft(tour, bookings);
@@ -18,7 +18,9 @@ export function tourCardHtml(tour, { bookings, userId = null, lang }) {
   const title = escapeHtml(localize(tour.title));
   const booked = userId && hasBooking(userId, tour.id, bookings);
   return `<article class="card">
-    <a class="card__media" href="tour.html?id=${tour.id}" tabindex="-1" aria-hidden="true"><img class="card__image" src="${escapeHtml(tour.image)}" alt="" width="800" height="520" loading="lazy"></a>
+    <a class="card__media" href="tour.html?id=${tour.id}" tabindex="-1" aria-hidden="true"><img class="card__image" src="${escapeHtml(tour.image)}" alt="" width="800" height="520" loading="lazy">
+      <span class="card__date" aria-hidden="true"><strong>${parseIsoDate(tour.date).getDate()}</strong>${escapeHtml(formatDate(tour.date, lang, { month: 'short' }))}</span>
+      <span class="card__rating" aria-hidden="true">★ ${tour.rating}</span></a>
     <div class="card__body">
       <p class="card__meta"><span class="badge badge--${tour.type}">${escapeHtml(t(`type.${tour.type}`))}</span> <span class="badge">${escapeHtml(t(`cat.${tour.category}`))}</span></p>
       <h3 class="card__title"><a class="card__link" href="tour.html?id=${tour.id}">${title}</a></h3>
@@ -40,4 +42,17 @@ export function renderTourCards(container, tours, context) {
 
 export function renderStats(container, stats) {
   container.innerHTML = stats.map((stat) => `<li class="stats__item"><strong class="stats__value">${stat.value.toLocaleString('en-US')}+</strong><span class="stats__label">${escapeHtml(t(`stats.${stat.key}`))}</span></li>`).join('');
+}
+
+/** Unique photo credits (Wikimedia Commons attribution) from any list of items with a `credit`. */
+export function collectCredits(...lists) {
+  const seen = new Map();
+  lists.flat().forEach((item) => {
+    if (item.credit && !seen.has(item.credit.source)) seen.set(item.credit.source, item.credit);
+  });
+  return [...seen.values()];
+}
+
+export function renderCredits(container, credits) {
+  container.innerHTML = credits.map((c) => `<li class="credits__item"><a class="credits__link" href="${escapeHtml(c.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(decodeURIComponent(c.source.split('File:').pop()).replace(/_/g, ' '))}</a> — ${escapeHtml(c.author)}, ${escapeHtml(c.license)}</li>`).join('');
 }

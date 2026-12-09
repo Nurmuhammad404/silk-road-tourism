@@ -20,10 +20,14 @@ export function tourDetailHtml(tour, user, bookings, lang) {
   const schedule = tour.schedule.map(([time, stop]) => `<li class="timeline__item"><time class="timeline__time">${escapeHtml(time)}</time><span class="timeline__text">${escapeHtml(t(`stop.${stop}`))}</span></li>`).join('');
   const included = tour.included.map((key) => `<li class="checklist__item">${escapeHtml(t(`inc.${key}`))}</li>`).join('');
   return `<article class="tour">
-    <img class="tour__image" src="${escapeHtml(tour.image)}" alt="" width="800" height="520">
+    <header class="tour__hero">
+      <img class="tour__image" src="${escapeHtml(tour.image)}" alt="" width="1200" height="780">
+      <div class="tour__hero-text">
+        <p class="tour__meta"><span class="badge badge--${tour.type}">${escapeHtml(t(`type.${tour.type}`))}</span> <span class="badge">${escapeHtml(t(`cat.${tour.category}`))}</span></p>
+        <h1 class="tour__title">${escapeHtml(localize(tour.title))}</h1>
+      </div>
+    </header>
     <div class="tour__main">
-      <p class="tour__meta"><span class="badge badge--${tour.type}">${escapeHtml(t(`type.${tour.type}`))}</span> <span class="badge">${escapeHtml(t(`cat.${tour.category}`))}</span></p>
-      <h1 class="tour__title">${escapeHtml(localize(tour.title))}</h1>
       <p class="tour__summary">${escapeHtml(localize(tour.summary))}</p>
       <dl class="facts">
         <div class="facts__row"><dt>${escapeHtml(t('tour.when'))}</dt><dd><time datetime="${tour.date}">${escapeHtml(formatDate(tour.date, lang))}</time>, ${escapeHtml(tour.time)}</dd></div>

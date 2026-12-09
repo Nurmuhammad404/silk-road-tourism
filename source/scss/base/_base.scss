@@ -35,7 +35,11 @@ a {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  line-height: 1.2;
+}
+
+h2 {
+  letter-spacing: -0.01em;
 }
 
 [hidden] {
@@ -75,8 +79,9 @@ h3 {
 .prose {
   max-width: 780px;
 
-  &__title {
-    margin-top: 0;
+  &__note {
+    color: $color-muted;
+    font-size: 0.9rem;
   }
 }
 

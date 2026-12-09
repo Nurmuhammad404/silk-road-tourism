@@ -8,10 +8,18 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    box-shadow: $shadow-lg;
+    transform: translateY(-4px);
+  }
 
   &__media {
+    position: relative;
     display: block;
     aspect-ratio: 800 / 520;
+    overflow: hidden;
     background: $color-tint;
   }
 
@@ -19,6 +27,44 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  &:hover &__image {
+    transform: scale(1.06);
+  }
+
+  &__date {
+    position: absolute;
+    top: $space-2;
+    left: $space-2;
+    display: grid;
+    justify-items: center;
+    min-width: 3rem;
+    padding: 0.3rem 0.5rem;
+    color: $color-ink;
+    font-size: 0.7rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: $shadow;
+
+    strong {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__rating {
+    position: absolute;
+    top: $space-2;
+    right: $space-2;
+    padding: 0.2rem 0.6rem;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: rgb(8 40 56 / 75%);
+    border-radius: 999px;
   }
 
   &__body {
@@ -37,11 +83,12 @@
 
   &__title {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
   }
 
   &__link {
-    color: inherit;
+    color: $color-ink;
     text-decoration: none;
 
     &:hover {
@@ -51,30 +98,34 @@
 
   &__info {
     color: $color-muted;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 
   &__summary {
     @include clamp-lines(3);
 
     flex: 1;
+    color: #3d4f5b;
   }
 
   &__footer {
     @include flex(space-between, center, $space-2);
 
     flex-wrap: wrap;
+    padding-top: $space-2;
+    border-top: 1px solid $color-border;
   }
 
   &__price {
     margin: 0;
-    font-size: 1.2rem;
-    font-weight: 700;
+    color: $color-ink;
+    font-size: 1.3rem;
+    font-weight: 800;
   }
 
   &__per {
     color: $color-muted;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 400;
   }
 }
@@ -82,25 +133,26 @@
 .seats {
   &__label {
     margin: 0 0 $space-1;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
   }
 
   &__bar {
     height: 8px;
     overflow: hidden;
-    background: $color-border;
+    background: #e8e1d3;
     border-radius: 99px;
   }
 
   &__fill {
     display: block;
     height: 100%;
-    background: $color-success;
+    background: linear-gradient(90deg, #26a269, $color-success);
+    border-radius: 99px;
   }
 
   &--low &__fill {
-    background: $color-warning;
+    background: linear-gradient(90deg, #f5a623, $color-warning);
   }
 
   &--low &__label {

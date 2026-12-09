@@ -11,7 +11,7 @@
     "capacity": 20,
     "booked": 14,
     "rating": 4.8,
-    "image": "img/tours/tour-1.svg",
+    "image": "img/tours/tour-1.jpg",
     "title": {
       "en": "Samarkand: Registan & Timurid Classics",
       "ru": "Самарканд: Регистан и наследие Тимуридов",
@@ -48,7 +48,12 @@
       "guide",
       "tickets",
       "water"
-    ]
+    ],
+    "credit": {
+      "author": "Kraftabbas",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%BA%D0%B0%D0%BD%D0%B4._%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C-%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D0%B0%D0%BD.jpg"
+    }
   },
   {
     "id": 2,
@@ -62,7 +67,7 @@
     "capacity": 15,
     "booked": 15,
     "rating": 4.7,
-    "image": "img/tours/tour-2.svg",
+    "image": "img/tours/tour-2.jpg",
     "title": {
       "en": "Bukhara Old Town Walk",
       "ru": "Прогулка по старой Бухаре",
@@ -98,7 +103,12 @@
     "included": [
       "guide",
       "tea"
-    ]
+    ],
+    "credit": {
+      "author": "Maksimsokolov",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Po-i-Kalyan_in_Bukhara.jpg"
+    }
   },
   {
     "id": 3,
@@ -112,7 +122,7 @@
     "capacity": 18,
     "booked": 9,
     "rating": 4.9,
-    "image": "img/tours/tour-3.svg",
+    "image": "img/tours/tour-3.jpg",
     "title": {
       "en": "Khiva: Ichan-Kala at Sunset",
       "ru": "Хива: Ичан-Кала на закате",
@@ -144,7 +154,12 @@
     "included": [
       "guide",
       "tickets"
-    ]
+    ],
+    "credit": {
+      "author": "Petar Milošević",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Konya_Ark_towers_(%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%9A%D1%83%D0%BD%D1%8F-%D0%90%D1%80%D0%BA,_Ko%CA%BBhna_ark),_Itchan_Kala,_Khiva.jpg"
+    }
   },
   {
     "id": 4,
@@ -158,7 +173,7 @@
     "capacity": 12,
     "booked": 5,
     "rating": 4.6,
-    "image": "img/tours/tour-4.svg",
+    "image": "img/tours/tour-4.jpg",
     "title": {
       "en": "Chimgan Mountain Day Hike",
       "ru": "Однодневный поход в горы Чимган",
@@ -196,7 +211,12 @@
       "transport",
       "lunch",
       "water"
-    ]
+    ],
+    "credit": {
+      "author": "Dan Lundberg",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Uzbekistan_Chimgan_Mountains.jpg"
+    }
   },
   {
     "id": 5,
@@ -210,7 +230,7 @@
     "capacity": 8,
     "booked": 6,
     "rating": 4.9,
-    "image": "img/tours/tour-5.svg",
+    "image": "img/tours/tour-5.jpg",
     "title": {
       "en": "Aral Sea & Moynaq Expedition",
       "ru": "Экспедиция: Аральское море и Мойнак",
@@ -248,7 +268,12 @@
       "transport",
       "lunch",
       "water"
-    ]
+    ],
+    "credit": {
+      "author": "Arian Zwegers",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Moynaq,_Aral_Sea_(6226807306).jpg"
+    }
   },
   {
     "id": 6,
@@ -262,7 +287,7 @@
     "capacity": 16,
     "booked": 11,
     "rating": 4.8,
-    "image": "img/tours/tour-6.svg",
+    "image": "img/tours/tour-6.jpg",
     "title": {
       "en": "Tashkent Food & Bazaar Tour",
       "ru": "Гастротур по Ташкенту и базару",
@@ -295,7 +320,12 @@
       "guide",
       "tasting",
       "tea"
-    ]
+    ],
+    "credit": {
+      "author": "Davide Mauro",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Samsa_of_Khiva.jpg"
+    }
   },
   {
     "id": 7,
@@ -309,7 +339,7 @@
     "capacity": 24,
     "booked": 20,
     "rating": 4.5,
-    "image": "img/tours/tour-7.svg",
+    "image": "img/tours/tour-7.jpg",
     "title": {
       "en": "Silk Road by High-Speed Train",
       "ru": "Шёлковый путь на скоростном поезде",
@@ -346,7 +376,12 @@
       "guide",
       "tickets",
       "lunch"
-    ]
+    ],
+    "credit": {
+      "author": "Bobyrr",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hi-speed_trains_Afrosiyab_(Uzbekistan)_2.JPG"
+    }
   },
   {
     "id": 8,
@@ -360,7 +395,7 @@
     "capacity": 10,
     "booked": 3,
     "rating": 4.7,
-    "image": "img/tours/tour-8.svg",
+    "image": "img/tours/tour-8.jpg",
     "title": {
       "en": "Nuratau Yurt Camp & Stargazing",
       "ru": "Юртовый лагерь в Нуратау и звёзды",
@@ -397,7 +432,12 @@
       "guide",
       "transport",
       "lunch"
-    ]
+    ],
+    "credit": {
+      "author": "Benjamin Goetzinger",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yurt_Camp_Aidar,_Uzbekistan.jpg"
+    }
   },
   {
     "id": 9,
@@ -411,7 +451,7 @@
     "capacity": 60,
     "booked": 41,
     "rating": 4.9,
-    "image": "img/tours/tour-9.svg",
+    "image": "img/tours/tour-9.jpg",
     "title": {
       "en": "Navruz Festival in Samarkand",
       "ru": "Праздник Навруз в Самарканде",
@@ -443,7 +483,12 @@
     "included": [
       "tickets",
       "tea"
-    ]
+    ],
+    "credit": {
+      "author": "Miss Kamola",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sumalak_sayli.jpg"
+    }
   },
   {
     "id": 10,
@@ -457,7 +502,7 @@
     "capacity": 50,
     "booked": 33,
     "rating": 4.6,
-    "image": "img/tours/tour-10.svg",
+    "image": "img/tours/tour-10.jpg",
     "title": {
       "en": "Silk & Spice Festival, Bukhara",
       "ru": "Фестиваль «Шёлк и специи», Бухара",
@@ -488,7 +533,12 @@
     ],
     "included": [
       "tickets"
-    ]
+    ],
+    "credit": {
+      "author": "AIDEPCUL",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Buxoro_bozoridagi_zargarlik_va_suvenirlar.jpg"
+    }
   },
   {
     "id": 11,
@@ -502,7 +552,7 @@
     "capacity": 14,
     "booked": 8,
     "rating": 4.9,
-    "image": "img/tours/tour-11.svg",
+    "image": "img/tours/tour-11.jpg",
     "title": {
       "en": "Tashkent Plov Masterclass",
       "ru": "Мастер-класс по ташкентскому плову",
@@ -531,7 +581,12 @@
       "guide",
       "tasting",
       "tea"
-    ]
+    ],
+    "credit": {
+      "author": "Ekrem Canli",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Plov_Tashkent.jpg"
+    }
   },
   {
     "id": 12,
@@ -545,7 +600,7 @@
     "capacity": 80,
     "booked": 52,
     "rating": 4.7,
-    "image": "img/tours/tour-12.svg",
+    "image": "img/tours/tour-12.jpg",
     "title": {
       "en": "Folk Music Evening at Registan",
       "ru": "Вечер народной музыки на Регистане",
@@ -572,6 +627,11 @@
     ],
     "included": [
       "tickets"
-    ]
+    ],
+    "credit": {
+      "author": "Arian Zwegers",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Samarkand,_light_show_at_the_Registan_(6237905701).jpg"
+    }
   }
 ]

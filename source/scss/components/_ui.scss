@@ -27,6 +27,17 @@
     }
   }
 
+  &--accent {
+    color: $color-ink;
+    background: $color-accent;
+    border-color: $color-accent;
+
+    &:hover {
+      background: $color-accent-dark;
+      border-color: $color-accent-dark;
+    }
+  }
+
   &--danger {
     background: $color-danger;
     border-color: $color-danger;
@@ -41,6 +52,7 @@
   display: inline-block;
   padding: 0.1rem 0.55rem;
   font-size: 0.78rem;
+  color: $color-ink;
   font-weight: 600;
   background: $color-tint;
   border-radius: 999px;
@@ -134,7 +146,11 @@
   @include flex(flex-start, stretch, $space-2);
 
   flex-wrap: wrap;
-  max-width: 620px;
+  max-width: 640px;
+  padding: $space-2;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: $shadow-lg;
 
   &__label {
     @extend %visually-hidden;
@@ -142,26 +158,20 @@
 
   &__input {
     flex: 1 1 220px;
-    padding: 0.7rem 1rem;
+    min-width: 0;
+    padding: 0.7rem 1.1rem;
     font: inherit;
-    border: 1px solid $color-border;
-    border-radius: $radius;
-  }
-}
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
 
-.hero {
-  padding-block: $space-5 $space-3;
-
-  &__title {
-    max-width: 18ch;
-    margin: 0 0 $space-2;
-    font-size: clamp(1.8rem, 5vw, 3rem);
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+    }
   }
 
-  &__lead {
-    max-width: 60ch;
-    margin: 0 0 $space-3;
-    color: $color-muted;
+  .button {
+    border-radius: 999px;
   }
 }
 
@@ -203,5 +213,95 @@
 
   &__item--gap {
     padding: 0.45rem 0.2rem;
+  }
+}
+
+.hero {
+  color: #fff;
+  background:
+    linear-gradient(105deg, rgb(8 40 56 / 90%) 0%, rgb(8 40 56 / 60%) 55%, rgb(8 40 56 / 20%) 100%),
+    url("../img/tours/tour-2.jpg") center / cover;
+
+  &__inner {
+    padding-block: clamp(2.5rem, 9vh, 5.5rem);
+  }
+
+  &__eyebrow {
+    margin: 0 0 $space-2;
+    color: $color-accent;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    max-width: 17ch;
+    margin: 0 0 $space-3;
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    letter-spacing: -0.02em;
+  }
+
+  &__lead {
+    max-width: 58ch;
+    margin: 0 0 $space-4;
+    color: rgb(255 255 255 / 88%);
+    font-size: 1.1rem;
+  }
+}
+
+.page-head {
+  color: #fff;
+  background: linear-gradient(120deg, $color-ink, $color-primary);
+
+  .container {
+    padding-block: $space-4;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    letter-spacing: -0.01em;
+  }
+
+  .page-lead {
+    margin: $space-1 0 0;
+    color: rgb(255 255 255 / 82%);
+  }
+}
+
+.cta {
+  margin-top: $space-4;
+  color: #fff;
+  text-align: center;
+  background:
+    linear-gradient(rgb(8 40 56 / 78%), rgb(8 40 56 / 78%)),
+    url("../img/slides/slide-3.jpg") center / cover;
+
+  &__inner {
+    padding-block: $space-5;
+  }
+
+  &__title {
+    margin: 0 0 $space-2;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+  }
+
+  &__text {
+    max-width: 52ch;
+    margin: 0 auto $space-4;
+    color: rgb(255 255 255 / 88%);
+  }
+}
+
+.credits {
+  @extend %reset-list;
+
+  display: grid;
+  gap: $space-1;
+  font-size: 0.82rem;
+
+  &__link {
+    overflow-wrap: anywhere;
   }
 }

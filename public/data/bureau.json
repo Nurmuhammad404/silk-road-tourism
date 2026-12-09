@@ -40,7 +40,7 @@
   ],
   "slides": [
     {
-      "image": "img/slides/slide-1.svg",
+      "image": "img/slides/slide-1.jpg",
       "title": {
         "en": "Walk through the Registan",
         "ru": "Прогулка по Регистану",
@@ -50,10 +50,15 @@
         "en": "Guided tours of Samarkand",
         "ru": "Экскурсии по Самарканду",
         "uz": "Samarqand bo'ylab ekskursiyalar"
+      },
+      "credit": {
+        "author": "Bernard Gagnon",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Registan_01.jpg"
       }
     },
     {
-      "image": "img/slides/slide-2.svg",
+      "image": "img/slides/slide-2.jpg",
       "title": {
         "en": "Mountains near Tashkent",
         "ru": "Горы близ Ташкента",
@@ -63,10 +68,15 @@
         "en": "Hiking and nature days",
         "ru": "Походы и дни на природе",
         "uz": "Piyoda yurish va tabiat kunlari"
+      },
+      "credit": {
+        "author": "Dan Lundberg",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Uzbekistan_Chimgan_Mountains.jpg"
       }
     },
     {
-      "image": "img/slides/slide-3.svg",
+      "image": "img/slides/slide-3.jpg",
       "title": {
         "en": "Desert and yurt nights",
         "ru": "Пустыня и ночи в юртах",
@@ -76,10 +86,15 @@
         "en": "Adventure expeditions",
         "ru": "Приключенческие экспедиции",
         "uz": "Sarguzasht ekspeditsiyalari"
+      },
+      "credit": {
+        "author": "Bgag",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kyzylkum_Desert_in_Uzbekistan.jpg"
       }
     },
     {
-      "image": "img/slides/slide-4.svg",
+      "image": "img/slides/slide-4.jpg",
       "title": {
         "en": "Taste of Uzbekistan",
         "ru": "Вкус Узбекистана",
@@ -89,6 +104,11 @@
         "en": "Bazaars, plov and festivals",
         "ru": "Базары, плов и фестивали",
         "uz": "Bozorlar, osh va festivallar"
+      },
+      "credit": {
+        "author": "Adam Harangozó",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Chorsu_Bazaar_in_Tashkent_2.jpg"
       }
     }
   ]
