@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "src": "img/gallery/photo-1.svg",
+    "width": 800,
+    "height": 500,
+    "caption": {
+      "en": "Registan Square at sunset",
+      "ru": "Площадь Регистан на закате",
+      "uz": "Registon maydoni shom paytida"
+    }
+  },
+  {
+    "id": 2,
+    "src": "img/gallery/photo-2.svg",
+    "width": 500,
+    "height": 800,
+    "caption": {
+      "en": "Chimgan peaks",
+      "ru": "Вершины Чимгана",
+      "uz": "Chimyon cho'qqilari"
+    }
+  },
+  {
+    "id": 3,
+    "src": "img/gallery/photo-3.svg",
+    "width": 640,
+    "height": 640,
+    "caption": {
+      "en": "Kyzylkum dunes",
+      "ru": "Дюны Кызылкума",
+      "uz": "Qizilqum qumtepalari"
+    }
+  },
+  {
+    "id": 4,
+    "src": "img/gallery/photo-4.svg",
+    "width": 1000,
+    "height": 400,
+    "caption": {
+      "en": "Chorsu Bazaar stalls",
+      "ru": "Прилавки базара Чорсу",
+      "uz": "Chorsu bozori peshtaxtalari"
+    }
+  },
+  {
+    "id": 5,
+    "src": "img/gallery/photo-5.svg",
+    "width": 400,
+    "height": 700,
+    "caption": {
+      "en": "Tashkent skyline",
+      "ru": "Панорама Ташкента",
+      "uz": "Toshkent manzarasi"
+    }
+  },
+  {
+    "id": 6,
+    "src": "img/gallery/photo-6.svg",
+    "width": 900,
+    "height": 600,
+    "caption": {
+      "en": "Bukhara at night",
+      "ru": "Ночная Бухара",
+      "uz": "Kechki Buxoro"
+    }
+  },
+  {
+    "id": 7,
+    "src": "img/gallery/photo-7.svg",
+    "width": 600,
+    "height": 900,
+    "caption": {
+      "en": "Tien Shan trail",
+      "ru": "Тропа в Тянь-Шане",
+      "uz": "Tyan-Shan yo'lagi"
+    }
+  },
+  {
+    "id": 8,
+    "src": "img/gallery/photo-8.svg",
+    "width": 720,
+    "height": 480,
+    "caption": {
+      "en": "Desert camp",
+      "ru": "Лагерь в пустыне",
+      "uz": "Cho'ldagi lager"
+    }
+  },
+  {
+    "id": 9,
+    "src": "img/gallery/photo-9.svg",
+    "width": 480,
+    "height": 480,
+    "caption": {
+      "en": "Spice market",
+      "ru": "Рынок специй",
+      "uz": "Ziravorlar bozori"
+    }
+  },
+  {
+    "id": 10,
+    "src": "img/gallery/photo-10.svg",
+    "width": 1200,
+    "height": 500,
+    "caption": {
+      "en": "Khiva walls",
+      "ru": "Стены Хивы",
+      "uz": "Xiva devorlari"
+    }
+  }
+]

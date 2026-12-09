@@ -1,0 +1,104 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.slider {
+  position: relative;
+  height: clamp(110px, 22vh, 220px);
+  overflow: hidden;
+  background: $color-primary-dark;
+
+  // not enough vertical room on short landscape screens – keep the space for content
+  @media (height <= 560px) {
+    display: none;
+  }
+
+  &__track {
+    position: relative;
+    height: 100%;
+  }
+
+  &__slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+
+    &--active {
+      opacity: 1;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    padding: $space-2 $space-4;
+    color: #fff;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 70%);
+    background: linear-gradient(to top, rgb(0 0 0 / 55%), transparent);
+    inset-inline: 0;
+  }
+
+  &__title {
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    font-weight: 700;
+  }
+
+  &__text {
+    font-size: 0.9rem;
+  }
+
+  &__control {
+    position: absolute;
+    top: 50%;
+    width: 2.4rem;
+    height: 2.4rem;
+    color: #fff;
+    font-size: 1.6rem;
+    background: rgb(0 0 0 / 40%);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    @include focus-ring;
+
+    &--prev {
+      left: $space-2;
+    }
+
+    &--next {
+      right: $space-2;
+    }
+  }
+
+  &__dots {
+    @include flex(center, center, $space-2);
+
+    position: absolute;
+    right: $space-3;
+    bottom: $space-2;
+  }
+
+  &__dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    padding: 0;
+    background: rgb(255 255 255 / 50%);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+
+    &--active {
+      background: $color-accent;
+    }
+  }
+}

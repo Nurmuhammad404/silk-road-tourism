@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery – Silk Road Tourism Bureau</title>
+  <meta name="description" content="Tours, festivals and events in Uzbekistan with limited seats, online registration and a personal calendar.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="gallery">
+  <div class="app">
+    <header class="header" id="site-header"></header>
+    <nav class="breadcrumbs" id="breadcrumbs"></nav>
+    <main class="app__main" id="main">
+      <section class="container">
+        <h1 class="page-title" data-i18n="gallery.title"></h1>
+        <p class="page-lead" data-i18n="gallery.lead"></p>
+        <ul class="gallery" id="gallery"></ul>
+        <dialog class="lightbox" id="lightbox">
+          <img class="lightbox__image" src="" alt="">
+          <p class="lightbox__caption"></p>
+          <button class="button lightbox__close" type="button" data-i18n="gallery.close"></button>
+        </dialog>
+      </section>
+    </main>
+    <footer class="footer" id="site-footer"></footer>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

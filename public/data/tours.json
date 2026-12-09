@@ -1,0 +1,577 @@
+[
+  {
+    "id": 1,
+    "type": "tour",
+    "category": "culture",
+    "city": "samarkand",
+    "date": "2027-01-16",
+    "time": "09:00",
+    "durationHours": 6,
+    "price": 45,
+    "capacity": 20,
+    "booked": 14,
+    "rating": 4.8,
+    "image": "img/tours/tour-1.svg",
+    "title": {
+      "en": "Samarkand: Registan & Timurid Classics",
+      "ru": "Самарканд: Регистан и наследие Тимуридов",
+      "uz": "Samarqand: Registon va Temuriylar merosi"
+    },
+    "summary": {
+      "en": "Walk through the Registan, Gur-Emir and Shah-i-Zinda with a licensed local guide.",
+      "ru": "Прогулка по Регистану, Гур-Эмиру и Шахи-Зинда с лицензированным гидом.",
+      "uz": "Litsenziyali mahalliy gid bilan Registon, Go'ri Amir va Shohizinda bo'ylab sayr."
+    },
+    "schedule": [
+      [
+        "09:00",
+        "pickup"
+      ],
+      [
+        "09:30",
+        "registan"
+      ],
+      [
+        "12:00",
+        "lunch"
+      ],
+      [
+        "13:30",
+        "monuments"
+      ],
+      [
+        "15:00",
+        "return"
+      ]
+    ],
+    "included": [
+      "guide",
+      "tickets",
+      "water"
+    ]
+  },
+  {
+    "id": 2,
+    "type": "tour",
+    "category": "culture",
+    "city": "bukhara",
+    "date": "2027-01-23",
+    "time": "09:30",
+    "durationHours": 5,
+    "price": 38,
+    "capacity": 15,
+    "booked": 15,
+    "rating": 4.7,
+    "image": "img/tours/tour-2.svg",
+    "title": {
+      "en": "Bukhara Old Town Walk",
+      "ru": "Прогулка по старой Бухаре",
+      "uz": "Buxoroning eski shahri bo'ylab sayr"
+    },
+    "summary": {
+      "en": "Trading domes, madrasas and the Ark fortress in the best-preserved Silk Road city.",
+      "ru": "Торговые купола, медресе и крепость Арк в лучше всего сохранившемся городе Шёлкового пути.",
+      "uz": "Ipak yo'lining eng yaxshi saqlangan shahridagi savdo gumbazlari, madrasalar va Ark qal'asi."
+    },
+    "schedule": [
+      [
+        "09:30",
+        "pickup"
+      ],
+      [
+        "10:00",
+        "monuments"
+      ],
+      [
+        "12:00",
+        "tea"
+      ],
+      [
+        "13:00",
+        "bazaar"
+      ],
+      [
+        "14:30",
+        "return"
+      ]
+    ],
+    "included": [
+      "guide",
+      "tea"
+    ]
+  },
+  {
+    "id": 3,
+    "type": "tour",
+    "category": "culture",
+    "city": "khiva",
+    "date": "2027-02-06",
+    "time": "15:00",
+    "durationHours": 4,
+    "price": 35,
+    "capacity": 18,
+    "booked": 9,
+    "rating": 4.9,
+    "image": "img/tours/tour-3.svg",
+    "title": {
+      "en": "Khiva: Ichan-Kala at Sunset",
+      "ru": "Хива: Ичан-Кала на закате",
+      "uz": "Xiva: Ichan-Qal'a quyosh botishida"
+    },
+    "summary": {
+      "en": "Explore the walled inner city of Khiva and watch the sun set from the city wall.",
+      "ru": "Осмотрите внутренний город Хивы и встретьте закат на крепостной стене.",
+      "uz": "Xivaning ichki shahrini kezing va quyosh botishini qal'a devoridan tomosha qiling."
+    },
+    "schedule": [
+      [
+        "15:00",
+        "pickup"
+      ],
+      [
+        "15:30",
+        "monuments"
+      ],
+      [
+        "17:30",
+        "sunset"
+      ],
+      [
+        "19:00",
+        "dinner"
+      ]
+    ],
+    "included": [
+      "guide",
+      "tickets"
+    ]
+  },
+  {
+    "id": 4,
+    "type": "tour",
+    "category": "nature",
+    "city": "tashkent",
+    "date": "2027-02-13",
+    "time": "07:30",
+    "durationHours": 8,
+    "price": 55,
+    "capacity": 12,
+    "booked": 5,
+    "rating": 4.6,
+    "image": "img/tours/tour-4.svg",
+    "title": {
+      "en": "Chimgan Mountain Day Hike",
+      "ru": "Однодневный поход в горы Чимган",
+      "uz": "Chimyon tog'larida bir kunlik piyoda sayr"
+    },
+    "summary": {
+      "en": "A moderate hike in the Western Tien Shan with panoramic views and a picnic lunch.",
+      "ru": "Поход средней сложности в Западном Тянь-Шане с панорамными видами и пикником.",
+      "uz": "G'arbiy Tyan-Shanda panorama manzaralari va piknik bilan o'rtacha murakkablikdagi yurish."
+    },
+    "schedule": [
+      [
+        "07:30",
+        "pickup"
+      ],
+      [
+        "09:30",
+        "hike"
+      ],
+      [
+        "13:00",
+        "lunch"
+      ],
+      [
+        "16:00",
+        "transfer"
+      ],
+      [
+        "18:00",
+        "return"
+      ]
+    ],
+    "included": [
+      "guide",
+      "transport",
+      "lunch",
+      "water"
+    ]
+  },
+  {
+    "id": 5,
+    "type": "tour",
+    "category": "adventure",
+    "city": "karakalpakstan",
+    "date": "2027-02-27",
+    "time": "06:00",
+    "durationHours": 48,
+    "price": 220,
+    "capacity": 8,
+    "booked": 6,
+    "rating": 4.9,
+    "image": "img/tours/tour-5.svg",
+    "title": {
+      "en": "Aral Sea & Moynaq Expedition",
+      "ru": "Экспедиция: Аральское море и Мойнак",
+      "uz": "Orol dengizi va Mo'ynoq ekspeditsiyasi"
+    },
+    "summary": {
+      "en": "A two-day 4x4 expedition to the ship cemetery of Moynaq and the retreating Aral shore.",
+      "ru": "Двухдневная экспедиция на внедорожниках к кладбищу кораблей Мойнака и берегу Арала.",
+      "uz": "Mo'ynoqdagi kemalar qabristoni va Orol qirg'og'iga ikki kunlik 4x4 ekspeditsiyasi."
+    },
+    "schedule": [
+      [
+        "06:00",
+        "pickup"
+      ],
+      [
+        "10:00",
+        "transfer"
+      ],
+      [
+        "14:00",
+        "monuments"
+      ],
+      [
+        "19:00",
+        "camp"
+      ],
+      [
+        "20:00",
+        "dinner"
+      ]
+    ],
+    "included": [
+      "guide",
+      "transport",
+      "lunch",
+      "water"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "tour",
+    "category": "food",
+    "city": "tashkent",
+    "date": "2027-03-06",
+    "time": "10:00",
+    "durationHours": 4,
+    "price": 30,
+    "capacity": 16,
+    "booked": 11,
+    "rating": 4.8,
+    "image": "img/tours/tour-6.svg",
+    "title": {
+      "en": "Tashkent Food & Bazaar Tour",
+      "ru": "Гастротур по Ташкенту и базару",
+      "uz": "Toshkent taomlari va bozor sayohati"
+    },
+    "summary": {
+      "en": "Taste samsa, plov and fresh bread at Chorsu Bazaar with a local food expert.",
+      "ru": "Попробуйте самсу, плов и свежий хлеб на базаре Чорсу с местным экспертом.",
+      "uz": "Chorsu bozorida mahalliy mutaxassis bilan somsa, osh va yangi non tatib ko'ring."
+    },
+    "schedule": [
+      [
+        "10:00",
+        "pickup"
+      ],
+      [
+        "10:30",
+        "bazaar"
+      ],
+      [
+        "12:00",
+        "tasting"
+      ],
+      [
+        "13:30",
+        "return"
+      ]
+    ],
+    "included": [
+      "guide",
+      "tasting",
+      "tea"
+    ]
+  },
+  {
+    "id": 7,
+    "type": "tour",
+    "category": "culture",
+    "city": "tashkent",
+    "date": "2027-03-13",
+    "time": "07:00",
+    "durationHours": 12,
+    "price": 85,
+    "capacity": 24,
+    "booked": 20,
+    "rating": 4.5,
+    "image": "img/tours/tour-7.svg",
+    "title": {
+      "en": "Silk Road by High-Speed Train",
+      "ru": "Шёлковый путь на скоростном поезде",
+      "uz": "Ipak yo'li tezyurar poyezdda"
+    },
+    "summary": {
+      "en": "Take the Afrosiyob train from Tashkent to Samarkand for a full day of sights.",
+      "ru": "Скоростной поезд «Афросиаб» из Ташкента в Самарканд и целый день экскурсий.",
+      "uz": "Toshkentdan Samarqandga «Afrosiyob» poyezdida butun kunlik sayohat."
+    },
+    "schedule": [
+      [
+        "07:00",
+        "station"
+      ],
+      [
+        "09:30",
+        "monuments"
+      ],
+      [
+        "13:00",
+        "lunch"
+      ],
+      [
+        "16:00",
+        "free"
+      ],
+      [
+        "19:00",
+        "return"
+      ]
+    ],
+    "included": [
+      "guide",
+      "tickets",
+      "lunch"
+    ]
+  },
+  {
+    "id": 8,
+    "type": "tour",
+    "category": "adventure",
+    "city": "nuratau",
+    "date": "2027-03-20",
+    "time": "08:00",
+    "durationHours": 24,
+    "price": 120,
+    "capacity": 10,
+    "booked": 3,
+    "rating": 4.7,
+    "image": "img/tours/tour-8.svg",
+    "title": {
+      "en": "Nuratau Yurt Camp & Stargazing",
+      "ru": "Юртовый лагерь в Нуратау и звёзды",
+      "uz": "Nurota yurta lageri va yulduzlarni kuzatish"
+    },
+    "summary": {
+      "en": "Overnight in a village yurt camp with horse riding, folk dinner and clear night skies.",
+      "ru": "Ночёвка в юртовом лагере с верховой ездой, народным ужином и звёздным небом.",
+      "uz": "Qishloq yurta lagerida tunash, ot minish, milliy kechki ovqat va musaffo osmon."
+    },
+    "schedule": [
+      [
+        "08:00",
+        "pickup"
+      ],
+      [
+        "12:00",
+        "lunch"
+      ],
+      [
+        "15:00",
+        "hike"
+      ],
+      [
+        "19:00",
+        "dinner"
+      ],
+      [
+        "21:00",
+        "camp"
+      ]
+    ],
+    "included": [
+      "guide",
+      "transport",
+      "lunch"
+    ]
+  },
+  {
+    "id": 9,
+    "type": "event",
+    "category": "festival",
+    "city": "samarkand",
+    "date": "2027-03-21",
+    "time": "10:00",
+    "durationHours": 6,
+    "price": 15,
+    "capacity": 60,
+    "booked": 41,
+    "rating": 4.9,
+    "image": "img/tours/tour-9.svg",
+    "title": {
+      "en": "Navruz Festival in Samarkand",
+      "ru": "Праздник Навруз в Самарканде",
+      "uz": "Samarqandda Navro'z bayrami"
+    },
+    "summary": {
+      "en": "Celebrate the spring new year with folk music, sumalak, games and street performances.",
+      "ru": "Весенний Новый год: народная музыка, сумаляк, игры и уличные выступления.",
+      "uz": "Bahor yangi yilini xalq musiqasi, sumalak, o'yinlar va ko'cha chiqishlari bilan nishonlang."
+    },
+    "schedule": [
+      [
+        "10:00",
+        "ceremony"
+      ],
+      [
+        "12:00",
+        "tasting"
+      ],
+      [
+        "14:00",
+        "music"
+      ],
+      [
+        "16:00",
+        "free"
+      ]
+    ],
+    "included": [
+      "tickets",
+      "tea"
+    ]
+  },
+  {
+    "id": 10,
+    "type": "event",
+    "category": "festival",
+    "city": "bukhara",
+    "date": "2027-05-14",
+    "time": "11:00",
+    "durationHours": 8,
+    "price": 25,
+    "capacity": 50,
+    "booked": 33,
+    "rating": 4.6,
+    "image": "img/tours/tour-10.svg",
+    "title": {
+      "en": "Silk & Spice Festival, Bukhara",
+      "ru": "Фестиваль «Шёлк и специи», Бухара",
+      "uz": "Buxoroda «Ipak va ziravorlar» festivali"
+    },
+    "summary": {
+      "en": "Artisans, silk weavers and spice traders fill the old town with crafts and live music.",
+      "ru": "Ремесленники, ткачи шёлка и торговцы специями наполняют старый город мастерством и музыкой.",
+      "uz": "Hunarmandlar, ipak to'quvchilar va ziravor savdogarlari eski shaharni hunar va musiqa bilan to'ldiradi."
+    },
+    "schedule": [
+      [
+        "11:00",
+        "ceremony"
+      ],
+      [
+        "13:00",
+        "bazaar"
+      ],
+      [
+        "16:00",
+        "music"
+      ],
+      [
+        "19:00",
+        "dinner"
+      ]
+    ],
+    "included": [
+      "tickets"
+    ]
+  },
+  {
+    "id": 11,
+    "type": "event",
+    "category": "food",
+    "city": "tashkent",
+    "date": "2027-04-10",
+    "time": "11:00",
+    "durationHours": 3,
+    "price": 28,
+    "capacity": 14,
+    "booked": 8,
+    "rating": 4.9,
+    "image": "img/tours/tour-11.svg",
+    "title": {
+      "en": "Tashkent Plov Masterclass",
+      "ru": "Мастер-класс по ташкентскому плову",
+      "uz": "Toshkent oshi bo'yicha master-klass"
+    },
+    "summary": {
+      "en": "Cook the national dish with a master chef in a traditional kazan and enjoy it together.",
+      "ru": "Приготовьте национальное блюдо с шеф-поваром в традиционном казане и разделите трапезу.",
+      "uz": "Usta oshpaz bilan an'anaviy qozonda milliy taom tayyorlang va birga tanovul qiling."
+    },
+    "schedule": [
+      [
+        "11:00",
+        "cooking"
+      ],
+      [
+        "12:30",
+        "tasting"
+      ],
+      [
+        "14:00",
+        "return"
+      ]
+    ],
+    "included": [
+      "guide",
+      "tasting",
+      "tea"
+    ]
+  },
+  {
+    "id": 12,
+    "type": "event",
+    "category": "festival",
+    "city": "samarkand",
+    "date": "2027-04-24",
+    "time": "19:00",
+    "durationHours": 3,
+    "price": 20,
+    "capacity": 80,
+    "booked": 52,
+    "rating": 4.7,
+    "image": "img/tours/tour-12.svg",
+    "title": {
+      "en": "Folk Music Evening at Registan",
+      "ru": "Вечер народной музыки на Регистане",
+      "uz": "Registonda xalq musiqasi kechasi"
+    },
+    "summary": {
+      "en": "An evening concert of dutar, doira and dance beneath the illuminated Registan.",
+      "ru": "Вечерний концерт дутара, дойры и танцев под подсветкой Регистана.",
+      "uz": "Yoritilgan Registon ostida dutor, doira va raqsdan iborat kechki konsert."
+    },
+    "schedule": [
+      [
+        "19:00",
+        "ceremony"
+      ],
+      [
+        "19:30",
+        "music"
+      ],
+      [
+        "21:00",
+        "return"
+      ]
+    ],
+    "included": [
+      "tickets"
+    ]
+  }
+]

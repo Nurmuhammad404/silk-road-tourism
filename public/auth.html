@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in – Silk Road Tourism Bureau</title>
+  <meta name="description" content="Tours, festivals and events in Uzbekistan with limited seats, online registration and a personal calendar.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="auth">
+  <div class="app">
+    <header class="header" id="site-header"></header>
+    <nav class="breadcrumbs" id="breadcrumbs"></nav>
+    <main class="app__main" id="main">
+      <section class="container auth">
+        <div class="auth__panel" id="login-panel">
+          <h1 class="page-title" data-i18n="auth.loginTitle"></h1>
+          <form class="form" id="login-form" novalidate>
+            <div class="field"><label class="field__label" for="l-id" data-i18n="auth.identifier"></label><input class="field__input" id="l-id" name="identifier" type="text" autocomplete="username" required><p class="field__error" data-error-for="identifier" role="alert"></p></div>
+            <div class="field"><label class="field__label" for="l-pw" data-i18n="auth.password"></label><input class="field__input" id="l-pw" name="password" type="password" autocomplete="current-password" required><p class="field__error" data-error-for="password" role="alert"></p></div>
+            <button class="button" type="submit" data-i18n="auth.loginBtn"></button>
+          </form>
+          <p><a href="auth.html?mode=register" data-mode="register" data-i18n="auth.toRegister"></a></p>
+        </div>
+        <div class="auth__panel" id="register-panel" hidden>
+          <h1 class="page-title" data-i18n="auth.registerTitle"></h1>
+          <form class="form" id="register-form" novalidate>
+            <div class="field"><label class="field__label" for="r-user" data-i18n="auth.username"></label><input class="field__input" id="r-user" name="username" type="text" autocomplete="username" required><p class="field__error" data-error-for="username" role="alert"></p></div>
+            <div class="field"><label class="field__label" for="r-mail" data-i18n="auth.email"></label><input class="field__input" id="r-mail" name="email" type="email" autocomplete="email" required><p class="field__error" data-error-for="email" role="alert"></p></div>
+            <div class="field"><label class="field__label" for="r-phone" data-i18n="auth.phone"></label><input class="field__input" id="r-phone" name="phone" type="tel" autocomplete="tel" required><p class="field__error" data-error-for="phone" role="alert"></p></div>
+            <div class="field"><label class="field__label" for="r-pw" data-i18n="auth.password"></label><input class="field__input" id="r-pw" name="password" type="password" autocomplete="new-password" required><p class="field__error" data-error-for="password" role="alert"></p></div>
+            <button class="button" type="submit" data-i18n="auth.registerBtn"></button>
+          </form>
+          <p><a href="auth.html" data-mode="login" data-i18n="auth.toLogin"></a></p>
+        </div>
+        <p class="auth__hint" data-i18n="auth.hint"></p>
+      </section>
+    </main>
+    <footer class="footer" id="site-footer"></footer>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

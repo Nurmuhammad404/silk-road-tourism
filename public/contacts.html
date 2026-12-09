@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacts – Silk Road Tourism Bureau</title>
+  <meta name="description" content="Tours, festivals and events in Uzbekistan with limited seats, online registration and a personal calendar.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="contacts">
+  <div class="app">
+    <header class="header" id="site-header"></header>
+    <nav class="breadcrumbs" id="breadcrumbs"></nav>
+    <main class="app__main" id="main">
+      <section class="container contacts">
+        <div class="contacts__info">
+          <h1 class="page-title" data-i18n="contacts.title"></h1>
+          <div id="contact-details"></div>
+          <h2 class="contacts__form-title" data-i18n="contacts.formTitle"></h2>
+          <form class="form" id="contact-form" novalidate>
+            <div class="field"><label class="field__label" for="c-name" data-i18n="contacts.name"></label><input class="field__input" id="c-name" name="name" required minlength="2"></div>
+            <div class="field"><label class="field__label" for="c-email" data-i18n="auth.email"></label><input class="field__input" id="c-email" name="email" type="email" required></div>
+            <div class="field"><label class="field__label" for="c-msg" data-i18n="contacts.message"></label><textarea class="field__input" id="c-msg" name="message" rows="4" required minlength="5"></textarea></div>
+            <button class="button" type="submit" data-i18n="contacts.send"></button>
+          </form>
+        </div>
+        <div class="contacts__map"><iframe class="contacts__frame" id="map" title="Map" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+      </section>
+    </main>
+    <footer class="footer" id="site-footer"></footer>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

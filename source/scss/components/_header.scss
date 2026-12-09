@@ -1,0 +1,192 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.header {
+  position: relative;
+  z-index: 20;
+  background: $color-primary-dark;
+
+  &__bar {
+    @include flex(space-between, center, $space-3);
+
+    padding: $space-2 $space-3;
+  }
+
+  &__brand {
+    @include flex(flex-start, center, $space-2);
+
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  &__name {
+    line-height: 1.2;
+  }
+
+  &__toggle {
+    @extend %button-base;
+
+    padding: $space-2 $space-3;
+    background: transparent;
+    border-color: #fff;
+
+    @include up($bp-md) {
+      display: none;
+    }
+  }
+}
+
+.nav {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: none;
+  max-height: 70vh;
+  padding: $space-2 $space-3 $space-3;
+  overflow-y: auto;
+  background: $color-primary-dark;
+
+  &--open {
+    display: block;
+  }
+
+  @include up($bp-md) {
+    position: static;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: $space-3;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+  }
+
+  &__list {
+    @extend %reset-list;
+
+    @include up($bp-md) {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &__item {
+    position: relative;
+
+    // vertical separator between the menu items (desktop)
+    @include up($bp-md) {
+      & + & {
+        border-left: 1px solid rgb(255 255 255 / 35%);
+      }
+    }
+
+    &--account {
+      color: $color-accent;
+      font-weight: 600;
+    }
+  }
+
+  &__user {
+    display: block;
+    padding: $space-2 $space-3;
+  }
+
+  &__link {
+    display: block;
+    padding: $space-2 $space-3;
+    color: #fff;
+    text-decoration: none;
+
+    @include focus-ring;
+
+    &:hover,
+    &--active {
+      color: $color-accent;
+    }
+
+    &--button {
+      font: inherit;
+      text-align: left;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+  }
+
+  &__submenu {
+    @extend %reset-list;
+
+    display: none;
+    padding-left: $space-3;
+
+    @include up($bp-md) {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 30;
+      min-width: 240px;
+      padding: $space-2 0;
+      background: $color-primary-dark;
+      border-top: 3px solid $color-accent;
+      border-radius: 0 0 $radius $radius;
+      box-shadow: $shadow;
+    }
+  }
+
+  &__sublink {
+    display: block;
+    padding: $space-2 $space-3;
+    color: #fff;
+    text-decoration: none;
+
+    @include focus-ring;
+
+    &:hover {
+      color: $color-accent;
+      background: rgb(255 255 255 / 10%);
+    }
+  }
+
+  &__item--open > &__submenu,
+  &__item--has-sub:hover > &__submenu,
+  &__item--has-sub:focus-within > &__submenu {
+    display: block;
+  }
+}
+
+.lang {
+  @include flex(flex-start, center, $space-2);
+
+  color: #fff;
+  font-size: 0.85rem;
+
+  &__select {
+    padding: $space-1 $space-2;
+    font: inherit;
+    border-radius: 6px;
+  }
+}
+
+.breadcrumbs {
+  padding: $space-2 $space-3;
+  font-size: 0.9rem;
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+
+  &__list {
+    @extend %reset-list;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-1;
+  }
+
+  &__item + &__item::before {
+    margin-right: $space-1;
+    color: $color-muted;
+    content: "/";
+  }
+}

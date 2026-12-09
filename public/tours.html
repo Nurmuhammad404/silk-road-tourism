@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tours & events – Silk Road Tourism Bureau</title>
+  <meta name="description" content="Tours, festivals and events in Uzbekistan with limited seats, online registration and a personal calendar.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="tours">
+  <div class="app">
+    <header class="header" id="site-header"></header>
+    <nav class="breadcrumbs" id="breadcrumbs"></nav>
+    <main class="app__main" id="main">
+      <section class="container">
+        <h1 class="page-title" data-i18n="tours.title"></h1>
+        <p class="page-lead" data-i18n="tours.lead"></p>
+        <form class="filters" id="filters" role="search">
+          <div class="field field--wide"><label class="field__label" for="f-q" data-i18n="tours.search"></label><input class="field__input" id="f-q" name="q" type="search" data-i18n-attr="placeholder:tours.searchPlaceholder"></div>
+          <div class="field"><label class="field__label" for="f-category" data-i18n="tours.category"></label><select class="field__input" id="f-category" name="category"></select></div>
+          <div class="field"><label class="field__label" for="f-type" data-i18n="tours.type"></label><select class="field__input" id="f-type" name="type"></select></div>
+          <div class="field"><label class="field__label" for="f-city" data-i18n="tours.city"></label><select class="field__input" id="f-city" name="city"></select></div>
+          <div class="field"><label class="field__label" for="f-max" data-i18n="tours.maxPrice"></label><input class="field__input" id="f-max" name="maxPrice" type="number" min="0" step="5"></div>
+          <div class="field"><label class="field__label" for="f-sort" data-i18n="tours.sort"></label><select class="field__input" id="f-sort" name="sort"></select></div>
+          <div class="field field--check"><label class="field__check"><input name="onlyAvailable" type="checkbox"> <span data-i18n="tours.onlyAvailable"></span></label></div>
+          <div class="field field--actions"><button class="button button--ghost" id="reset" type="button" data-i18n="tours.reset"></button></div>
+        </form>
+        <p class="results-count" id="count" role="status"></p>
+        <div class="grid" id="results"></div>
+        <div id="pagination"></div>
+      </section>
+    </main>
+    <footer class="footer" id="site-footer"></footer>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

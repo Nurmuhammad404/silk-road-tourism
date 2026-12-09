@@ -1,0 +1,130 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Only .app__main scrolls; header, breadcrumbs and footer stay in place.
+.app {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+
+  &__main {
+    min-width: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.section {
+  padding-block: $space-4;
+
+  &--tinted {
+    background: $color-tint;
+  }
+
+  &__head {
+    @include flex(space-between, baseline, $space-3);
+
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    margin: 0 0 $space-3;
+  }
+}
+
+.grid {
+  @include responsive-grid(290px);
+}
+
+.features {
+  @include responsive-grid(240px);
+
+  &__item {
+    @include surface;
+
+    padding: $space-3;
+  }
+
+  &__title {
+    margin-top: 0;
+  }
+}
+
+.stats {
+  @extend %reset-list;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: $space-3;
+  text-align: center;
+
+  &__item {
+    @include surface;
+
+    padding: $space-3;
+  }
+
+  &__value {
+    display: block;
+    color: $color-primary;
+    font-size: 1.8rem;
+  }
+
+  &__label {
+    color: $color-muted;
+  }
+}
+
+.footer {
+  padding: $space-2 $space-3;
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+  background: $color-primary-dark;
+
+  &__text {
+    margin: 0;
+  }
+}
+
+.toasts {
+  position: fixed;
+  right: $space-3;
+  bottom: 3.5rem;
+  z-index: 200;
+  display: grid;
+  gap: $space-2;
+  max-width: calc(100vw - 2rem);
+}
+
+.toast {
+  padding: $space-2 $space-3;
+  color: #fff;
+  background: $color-primary-dark;
+  border-radius: $radius;
+  box-shadow: $shadow;
+
+  &--success {
+    background: $color-success;
+  }
+
+  &--error {
+    background: $color-danger;
+  }
+}
+
+.error-box {
+  @include surface;
+
+  max-width: 560px;
+  margin: $space-5 auto;
+  padding: $space-4;
+  text-align: center;
+
+  &__title {
+    margin-top: 0;
+    color: $color-danger;
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": {
+    "en": "Silk Road Tourism Bureau",
+    "ru": "Туристическое бюро «Шёлковый путь»",
+    "uz": "«Ipak yo'li» turizm byurosi"
+  },
+  "address": {
+    "en": "12 Amir Temur Avenue, Tashkent, Uzbekistan",
+    "ru": "пр. Амира Темура, 12, Ташкент, Узбекистан",
+    "uz": "Amir Temur shoh ko'chasi 12, Toshkent, O'zbekiston"
+  },
+  "phone": "+998 71 200 00 00",
+  "email": "info@silkroad-bureau.example",
+  "hours": {
+    "en": "Mon–Sat 09:00–18:00",
+    "ru": "Пн–Сб 09:00–18:00",
+    "uz": "Du–Sha 09:00–18:00"
+  },
+  "coordinates": {
+    "lat": 41.3111,
+    "lng": 69.2797
+  },
+  "stats": [
+    {
+      "key": "tours",
+      "value": 12
+    },
+    {
+      "key": "guides",
+      "value": 35
+    },
+    {
+      "key": "years",
+      "value": 15
+    },
+    {
+      "key": "guests",
+      "value": 48000
+    }
+  ],
+  "slides": [
+    {
+      "image": "img/slides/slide-1.svg",
+      "title": {
+        "en": "Walk through the Registan",
+        "ru": "Прогулка по Регистану",
+        "uz": "Registon bo'ylab sayr"
+      },
+      "text": {
+        "en": "Guided tours of Samarkand",
+        "ru": "Экскурсии по Самарканду",
+        "uz": "Samarqand bo'ylab ekskursiyalar"
+      }
+    },
+    {
+      "image": "img/slides/slide-2.svg",
+      "title": {
+        "en": "Mountains near Tashkent",
+        "ru": "Горы близ Ташкента",
+        "uz": "Toshkent yaqinidagi tog'lar"
+      },
+      "text": {
+        "en": "Hiking and nature days",
+        "ru": "Походы и дни на природе",
+        "uz": "Piyoda yurish va tabiat kunlari"
+      }
+    },
+    {
+      "image": "img/slides/slide-3.svg",
+      "title": {
+        "en": "Desert and yurt nights",
+        "ru": "Пустыня и ночи в юртах",
+        "uz": "Cho'l va yurtada tunash"
+      },
+      "text": {
+        "en": "Adventure expeditions",
+        "ru": "Приключенческие экспедиции",
+        "uz": "Sarguzasht ekspeditsiyalari"
+      }
+    },
+    {
+      "image": "img/slides/slide-4.svg",
+      "title": {
+        "en": "Taste of Uzbekistan",
+        "ru": "Вкус Узбекистана",
+        "uz": "O'zbekiston ta'mi"
+      },
+      "text": {
+        "en": "Bazaars, plov and festivals",
+        "ru": "Базары, плов и фестивали",
+        "uz": "Bozorlar, osh va festivallar"
+      }
+    }
+  ]
+}
