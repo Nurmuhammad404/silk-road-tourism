@@ -23,7 +23,7 @@
   "stats": [
     {
       "key": "tours",
-      "value": 13
+      "value": 12
     },
     {
       "key": "guides",
@@ -92,24 +92,6 @@
         "author": "Dan Lundberg",
         "license": "CC BY-SA 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Uzbekistan_Chimgan_Mountains.jpg"
-      }
-    },
-    {
-      "image": "img/slides/slide-3.jpg",
-      "title": {
-        "en": "Desert and yurt nights",
-        "ru": "Пустыня и ночи в юртах",
-        "uz": "Cho'l va yurtada tunash"
-      },
-      "text": {
-        "en": "Adventure expeditions",
-        "ru": "Приключенческие экспедиции",
-        "uz": "Sarguzasht ekspeditsiyalari"
-      },
-      "credit": {
-        "author": "Bgag",
-        "license": "CC0",
-        "source": "https://commons.wikimedia.org/wiki/File:Kyzylkum_Desert_in_Uzbekistan.jpg"
       }
     },
     {

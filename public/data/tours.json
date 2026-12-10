@@ -384,62 +384,6 @@
     }
   },
   {
-    "id": 8,
-    "type": "tour",
-    "category": "adventure",
-    "city": "nuratau",
-    "date": "2027-03-20",
-    "time": "08:00",
-    "durationHours": 24,
-    "price": 120,
-    "capacity": 10,
-    "booked": 3,
-    "rating": 4.7,
-    "image": "img/tours/tour-8.jpg",
-    "title": {
-      "en": "Nuratau Yurt Camp & Stargazing",
-      "ru": "Юртовый лагерь в Нуратау и звёзды",
-      "uz": "Nurota yurta lageri va yulduzlarni kuzatish"
-    },
-    "summary": {
-      "en": "Overnight in a village yurt camp with horse riding, folk dinner and clear night skies.",
-      "ru": "Ночёвка в юртовом лагере с верховой ездой, народным ужином и звёздным небом.",
-      "uz": "Qishloq yurta lagerida tunash, ot minish, milliy kechki ovqat va musaffo osmon."
-    },
-    "schedule": [
-      [
-        "08:00",
-        "pickup"
-      ],
-      [
-        "12:00",
-        "lunch"
-      ],
-      [
-        "15:00",
-        "hike"
-      ],
-      [
-        "19:00",
-        "dinner"
-      ],
-      [
-        "21:00",
-        "camp"
-      ]
-    ],
-    "included": [
-      "guide",
-      "transport",
-      "lunch"
-    ],
-    "credit": {
-      "author": "Benjamin Goetzinger",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Yurt_Camp_Aidar,_Uzbekistan.jpg"
-    }
-  },
-  {
     "id": 9,
     "type": "event",
     "category": "festival",

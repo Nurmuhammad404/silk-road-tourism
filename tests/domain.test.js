@@ -153,7 +153,7 @@ describe('pagination', () => {
     expect(pg.clampPage('x', 12)).toBe(1);
     const p = pg.paginate(tours, 2);
     expect(p).toMatchObject({ page: 2, pages: Math.ceil(tours.length / pg.PAGE_SIZE) });
-    expect(p.items.map((x) => x.id)).toEqual([7, 8, 9, 10, 11, 12]);
+    expect(p.items.map((x) => x.id)).toEqual(tours.slice(6, 12).map((x) => x.id));
     expect(pg.paginate(tours).items).toHaveLength(6);
   });
   it('builds compact page lists', () => {

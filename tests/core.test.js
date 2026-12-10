@@ -87,9 +87,9 @@ describe('storage', () => {
 describe('api', () => {
   it('loads json resources through fetch', async () => {
     mockFetch();
-    expect((await getTours()).length).toBeGreaterThanOrEqual(13);
-    expect((await getGallery()).length).toBeGreaterThanOrEqual(13);
-    expect((await getBureau()).slides.length).toBe(5);
+    expect((await getTours()).length).toBeGreaterThanOrEqual(12);
+    expect((await getGallery()).length).toBeGreaterThanOrEqual(12);
+    expect((await getBureau()).slides.length).toBe(4);
     expect((await getDictionary('ru'))['nav.home']).toBe('Главная');
     expect((await getTourById('3')).id).toBe(3);
   });

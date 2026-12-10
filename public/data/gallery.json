@@ -64,22 +64,6 @@
     }
   },
   {
-    "id": 5,
-    "src": "img/gallery/photo-5.jpg",
-    "width": 1280,
-    "height": 854,
-    "caption": {
-      "en": "Yurts in the Kyzylkum at night",
-      "ru": "Юрты в Кызылкуме ночью",
-      "uz": "Qizilqumdagi yurtalar kechasi"
-    },
-    "credit": {
-      "author": "Carsten Siegel",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kazakh_yurts_at_night_in_the_Kyzylkum_desert,_Uzbekistan.jpg"
-    }
-  },
-  {
     "id": 6,
     "src": "img/gallery/photo-6.jpg",
     "width": 1280,
