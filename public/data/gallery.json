@@ -181,14 +181,94 @@
     "width": 1280,
     "height": 960,
     "caption": {
-      "en": "Inside the Center of Islamic Civilization",
-      "ru": "Внутри Центра исламской цивилизации",
-      "uz": "Islom sivilizatsiyasi markazi ichida"
+      "en": "Center of Islamic Civilization, main facade",
+      "ru": "Центр исламской цивилизации, главный фасад",
+      "uz": "Islom sivilizatsiyasi markazi, asosiy fasad"
     },
     "credit": {
       "author": "Зинҳор Насрӣ",
       "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Center_of_Islamic_Civilization_of_Uzbekistan_Tashkent_2026_054.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Center_of_Islamic_Civilization_of_Uzbekistan_Tashkent_2026_002.jpg"
+    }
+  },
+  {
+    "id": 14,
+    "src": "img/gallery/photo-14.jpg",
+    "width": 1280,
+    "height": 1707,
+    "caption": {
+      "en": "Grand hall with mosaics and arches",
+      "ru": "Главный зал с мозаикой и арками",
+      "uz": "Mozaika va archalar bilan bezatilgan asosiy zal"
+    },
+    "credit": {
+      "author": "Зинҳор Насрӣ",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Center_of_Islamic_Civilization_of_Uzbekistan_Tashkent_2026_012.jpg"
+    }
+  },
+  {
+    "id": 15,
+    "src": "img/gallery/photo-15.jpg",
+    "width": 1280,
+    "height": 1707,
+    "caption": {
+      "en": "Wall paintings in the central hall",
+      "ru": "Настенная живопись в центральном зале",
+      "uz": "Markaziy zaldagi devoriy rasmlar"
+    },
+    "credit": {
+      "author": "Зинҳор Насрӣ",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Center_of_Islamic_Civilization_of_Uzbekistan_Tashkent_2026_006.jpg"
+    }
+  },
+  {
+    "id": 16,
+    "src": "img/gallery/photo-16.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": {
+      "en": "Exhibition hall",
+      "ru": "Выставочный зал",
+      "uz": "Ko'rgazma zali"
+    },
+    "credit": {
+      "author": "Зинҳор Насрӣ",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Center_of_Islamic_Civilization_of_Uzbekistan_Tashkent_2026_016.jpg"
+    }
+  },
+  {
+    "id": 17,
+    "src": "img/gallery/photo-17.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": {
+      "en": "Colourful mural in the museum",
+      "ru": "Яркая фреска в музее",
+      "uz": "Muzeydagi rangli devoriy rasm"
+    },
+    "credit": {
+      "author": "Зинҳор Насрӣ",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Center_of_Islamic_Civilization_of_Uzbekistan_Tashkent_2026_080.jpg"
+    }
+  },
+  {
+    "id": 18,
+    "src": "img/gallery/photo-18.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": {
+      "en": "Science and astronomy exhibit",
+      "ru": "Экспозиция о науке и астрономии",
+      "uz": "Fan va astronomiya ko'rgazmasi"
+    },
+    "credit": {
+      "author": "Зинҳор Насрӣ",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Center_of_Islamic_Civilization_of_Uzbekistan_Tashkent_2026_075.jpg"
     }
   }
 ]

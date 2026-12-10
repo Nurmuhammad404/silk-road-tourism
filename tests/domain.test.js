@@ -136,7 +136,8 @@ describe('filter & sort', () => {
     expect(tour.title.en).toMatch(/Islamic Civilization/);
     expect([tour.city, tour.category, tour.type]).toEqual(['tashkent', 'culture', 'tour']);
     expect(flt.filterTours(tours, { query: 'islamic' }).map((x) => x.id)).toEqual([13]);
-    expect(cmp.tourCardHtml(tour, { bookings: [], lang: 'en' })).toContain('object-position:50% 85%');
+    expect(cmp.tourCardHtml({ ...tour, position: '50% 85%' }, { bookings: [], lang: 'en' })).toContain('object-position:50% 85%');
+    expect(cmp.tourCardHtml(tour, { bookings: [], lang: 'en' })).not.toContain('object-position');
   });
   it('lists unique values', () => {
     expect(flt.uniqueValues(tours, 'city')).toContain('tashkent');
